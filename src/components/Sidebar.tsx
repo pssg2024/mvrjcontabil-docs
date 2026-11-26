@@ -609,13 +609,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
               id="sidebar-btn-escala-ec141"
               onClick={() => handleLinkClick(onOpenEscalaModal)}
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800/50 hover:text-white transition-colors cursor-pointer group text-left"
-              title="Guia Fim da Escala 6x1 & EC 141"
+              title="Fim da Escala 6x1"
             >
               <Calendar 
                 className="w-4 h-4 text-[#DFB76C] group-hover:scale-110 transition-transform shrink-0" 
                 strokeWidth={1.75} 
               />
-              {!isCollapsed && <span className="truncate">Escala 6x1 & EC 141</span>}
+              {!isCollapsed && <span className="truncate">Fim da Escala 6x1</span>}
             </button>
           </div>
 
