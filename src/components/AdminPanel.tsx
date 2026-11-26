@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { 
   ShieldCheck, 
   UserCheck, 
@@ -22,9 +22,12 @@ import {
   Edit2,
   Loader2,
   BadgeDollarSign,
-  Download
+  Download,
+  Calendar
 } from 'lucide-react';
 import { InadimplenciaPanel } from './InadimplenciaPanel';
+import { Escala5x2AdminPanel } from './Escala5x2AdminPanel';
+import { ResizableTh, ResetTableColumnsButton, useResizableColumns, ColumnWidthSpec } from './ResizableTh';
 import { UserAvatar } from './UserAvatar';
 import { 
   UserProfile, 
@@ -50,8 +53,8 @@ interface AdminPanelProps {
   auditLogs: AuditLog[];
   siteBackgroundConfig?: SiteBackgroundConfig;
   authHeaderConfig?: AuthHeaderConfig;
-  initialTab?: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia';
-  onTabChange?: (tab: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia') => void;
+  initialTab?: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia' | 'escala5x2';
+  onTabChange?: (tab: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia' | 'escala5x2') => void;
   inadimplenciaCount?: number;
   onInadimplenciaCountChange?: (count: number) => void;
   onInadimplenciaAuditLog?: (action: 'INADIMPLENCIA_CREATED' | 'INADIMPLENCIA_PAYMENT' | 'INADIMPLENCIA_SETTLED' | 'INADIMPLENCIA_DELETED', targetId: string, details: Record<string, any>) => void;
@@ -91,8 +94,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onUpdateAuthHeaderConfig,
   onAuditLog,
 }) => {
-  const [activeTab, setActiveTabState] = useState<'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia'>(initialTab);
-  const setActiveTab = (tab: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia') => {
+  const [activeTab, setActiveTabState] = useState<'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia' | 'escala5x2'>(initialTab);
+  const setActiveTab = (tab: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia' | 'escala5x2') => {
     setActiveTabState(tab);
     onTabChange?.(tab);
   };
@@ -141,6 +144,34 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
   const pendingProfiles = profiles.filter(p => p.status === 'pending');
   const activeProfiles = profiles.filter(p => p.status !== 'pending');
+
+  // Colunas redimensionáveis persistidas via Zustand (localStorage)
+  const matrixColSpecs = useMemo<ColumnWidthSpec[]>(
+    () => [
+      { id: 'folder', defaultWidth: 240, minWidth: 160, maxWidth: 480 },
+      ...activeProfiles.map((p) => ({
+        id: `profile_${p.id}`,
+        defaultWidth: 168,
+        minWidth: 120,
+        maxWidth: 360,
+      })),
+    ],
+    [activeProfiles]
+  );
+  const matrixCols = useResizableColumns('admin_permissions_matrix', matrixColSpecs);
+
+  const auditColSpecs = useMemo<ColumnWidthSpec[]>(
+    () => [
+      { id: 'created_at', defaultWidth: 165, minWidth: 120, maxWidth: 280 },
+      { id: 'action', defaultWidth: 185, minWidth: 120, maxWidth: 340 },
+      { id: 'user_name', defaultWidth: 175, minWidth: 110, maxWidth: 340 },
+      { id: 'sector', defaultWidth: 145, minWidth: 100, maxWidth: 280, minBreakpoint: 'sm' },
+      { id: 'target_type', defaultWidth: 115, minWidth: 90, maxWidth: 240, minBreakpoint: 'md' },
+      { id: 'details', defaultWidth: 280, minWidth: 140, maxWidth: 680, minBreakpoint: 'lg' },
+    ],
+    []
+  );
+  const auditCols = useResizableColumns('admin_audit_logs', auditColSpecs);
 
   const getPermissionFor = (folderId: string, profileId: string): PermissionLevel | 'none' => {
     const perm = folderPermissions.find(p => p.folder_id === folderId && p.profile_id === profileId);
@@ -304,6 +335,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               ({inadimplenciaCount})
             </span>
           )}
+        </button>
+
+        <button
+          id="tab-admin-escala5x2"
+          onClick={() => setActiveTab('escala5x2')}
+          className={`px-3.5 py-2 text-xs font-semibold flex items-center space-x-2 whitespace-nowrap transition-all rounded-xl cursor-pointer ${
+            activeTab === 'escala5x2'
+              ? 'bg-[#1B357B] dark:bg-[#DFB76C] text-white dark:text-slate-950 shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60'
+          }`}
+        >
+          <Calendar className={`w-4 h-4 ${activeTab === 'escala5x2' ? 'text-[#DFB76C] dark:text-slate-950' : 'text-[#DFB76C]'}`} />
+          <span>Escala 5x2 & EC 141</span>
         </button>
 
         <button
@@ -501,9 +545,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#070e1e] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">Matriz de Acessos por Pasta e Setor</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Defina o nível individual de permissão de cada colaborador em cada pasta do GED.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Defina o nível individual de permissão de cada colaborador em cada pasta do GED. Arraste a borda das colunas para redimensionar.</p>
             </div>
-            <div className="flex items-center space-x-3 text-xs">
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <ResetTableColumnsButton visible={matrixCols.hasCustomWidths} onReset={matrixCols.resetAll} />
               <span className="inline-flex items-center space-x-1"><span className="w-2 h-2 rounded-full bg-slate-400"></span> <span className="text-slate-600 dark:text-slate-400">Nenhum</span></span>
               <span className="inline-flex items-center space-x-1"><span className="w-2 h-2 rounded-full bg-emerald-500"></span> <span className="text-slate-600 dark:text-slate-400">Leitor</span></span>
               <span className="inline-flex items-center space-x-1"><span className="w-2 h-2 rounded-full bg-blue-500"></span> <span className="text-slate-600 dark:text-slate-400">Editor</span></span>
@@ -512,28 +557,57 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table
+              className="w-full text-left text-xs border-collapse"
+              style={{ tableLayout: 'fixed', minWidth: `${matrixCols.totalWidth}px` }}
+            >
               <thead>
                 <tr className="bg-slate-100/70 dark:bg-[#070e1e] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-                  <th className="p-3 font-bold sticky left-0 bg-slate-100 dark:bg-[#070e1e] min-w-[220px] z-10">Pasta / Setor</th>
-                  {activeProfiles.map(p => (
-                    <th key={p.id} className="p-3 font-semibold text-center min-w-[150px]">
-                      <div className="font-bold text-slate-900 dark:text-slate-100 truncate max-w-[140px] mx-auto">{p.full_name}</div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">{p.sector} · {p.role}</div>
-                    </th>
-                  ))}
+                  <ResizableTh
+                    colId="folder"
+                    widthPx={matrixCols.getColWidth('folder')}
+                    isResizing={matrixCols.activeDragCol === 'folder'}
+                    hasExplicitWidth={matrixCols.hasExplicitWidth('folder')}
+                    onResizeStart={matrixCols.startResize}
+                    onResetColumn={matrixCols.resetColumn}
+                    onNudgeColumn={matrixCols.nudgeColumnWidth}
+                    className="p-3 font-bold sticky left-0 bg-slate-100 dark:bg-[#070e1e] z-10"
+                  >
+                    Pasta / Setor
+                  </ResizableTh>
+                  {activeProfiles.map((p, idx) => {
+                    const colId = `profile_${p.id}`;
+                    const isLast = idx === activeProfiles.length - 1;
+                    return (
+                      <ResizableTh
+                        key={p.id}
+                        colId={colId}
+                        widthPx={matrixCols.getColWidth(colId)}
+                        isResizing={matrixCols.activeDragCol === colId}
+                        isLastColumn={isLast}
+                        hasExplicitWidth={matrixCols.hasExplicitWidth(colId)}
+                        onResizeStart={matrixCols.startResize}
+                        onResetColumn={matrixCols.resetColumn}
+                        onNudgeColumn={matrixCols.nudgeColumnWidth}
+                        className="p-3 font-semibold text-center"
+                      >
+                        <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{p.full_name}</div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-normal truncate">{p.sector} · {p.role}</div>
+                      </ResizableTh>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {folders.map(folder => (
                   <tr key={folder.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                    <td className="p-3 font-medium text-slate-900 dark:text-slate-100 sticky left-0 bg-white dark:bg-[#091124] z-10">
-                      <div className="flex items-center justify-between space-x-2">
+                    <td className="p-3 font-medium text-slate-900 dark:text-slate-100 sticky left-0 bg-white dark:bg-[#091124] z-10 overflow-hidden">
+                      <div className="flex items-center justify-between space-x-2 min-w-0">
                         <div className="flex items-center space-x-2 min-w-0">
                           <FolderTree className="w-4 h-4 text-[#DFB76C] shrink-0" />
                           <div className="min-w-0">
                             <span className="font-bold block text-xs truncate" title={folder.name}>{folder.name}</span>
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400">{folder.sector}</span>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate block">{folder.sector}</span>
                           </div>
                         </div>
                         {onRenameFolder && (
@@ -563,16 +637,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         (profile as any).setor === 'Diretoria';
 
                       return (
-                        <td key={profile.id} className="p-2.5 text-center">
+                        <td key={profile.id} className="p-2.5 text-center overflow-hidden">
                           {isGlobalAdmin ? (
-                            <span className="text-[11px] font-semibold text-purple-600 dark:text-purple-300" title="Acesso total herdado do papel de Administrador Global / Diretoria">
+                            <span className="text-[11px] font-semibold text-purple-600 dark:text-purple-300 truncate block" title="Acesso total herdado do papel de Administrador Global / Diretoria">
                               Admin Total
                             </span>
                           ) : (
                             <select
                               value={currentPerm}
                               onChange={(e) => onUpdateFolderPermission(folder.id, profile.id, e.target.value as any)}
-                              className={`text-xs rounded-lg px-2 py-1 border font-medium outline-hidden transition-all ${
+                              className={`w-full max-w-full text-xs rounded-lg px-2 py-1 border font-medium outline-hidden transition-all truncate ${
                                 currentPerm === 'admin'
                                    ? 'bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-800 font-bold'
                                    : currentPerm === 'editor'
@@ -727,7 +801,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </select>
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-3">
+            <div className="flex items-center justify-between sm:justify-end gap-2.5 flex-wrap">
+              <ResetTableColumnsButton visible={auditCols.hasCustomWidths} onReset={auditCols.resetAll} />
               <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 font-medium">{filteredLogs.length} eventos</span>
               <button
                 type="button"
@@ -756,24 +831,94 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
 
           <div className="bg-white dark:bg-[#091124] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700">
-            <table className="w-full text-left text-xs border-collapse min-w-[500px] sm:min-w-full">
+            <table
+              className="w-full text-left text-xs border-collapse"
+              style={{ tableLayout: 'fixed', minWidth: `${auditCols.totalWidth}px` }}
+            >
               <thead>
                 <tr className="bg-slate-50/90 dark:bg-[#070e1e] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-[11px] uppercase tracking-wider">
-                  <th className="p-3">Data / Hora</th>
-                  <th className="p-3">Ação</th>
-                  <th className="p-3">Usuário</th>
-                  <th className="p-3 hidden sm:table-cell">Setor</th>
-                  <th className="p-3 hidden md:table-cell">Alvo</th>
-                  <th className="p-3 hidden lg:table-cell">Detalhes Técnicos</th>
+                  <ResizableTh
+                    colId="created_at"
+                    widthPx={auditCols.getColWidth('created_at')}
+                    isResizing={auditCols.activeDragCol === 'created_at'}
+                    hasExplicitWidth={auditCols.hasExplicitWidth('created_at')}
+                    onResizeStart={auditCols.startResize}
+                    onResetColumn={auditCols.resetColumn}
+                    onNudgeColumn={auditCols.nudgeColumnWidth}
+                    className="p-3"
+                  >
+                    Data / Hora
+                  </ResizableTh>
+                  <ResizableTh
+                    colId="action"
+                    widthPx={auditCols.getColWidth('action')}
+                    isResizing={auditCols.activeDragCol === 'action'}
+                    hasExplicitWidth={auditCols.hasExplicitWidth('action')}
+                    onResizeStart={auditCols.startResize}
+                    onResetColumn={auditCols.resetColumn}
+                    onNudgeColumn={auditCols.nudgeColumnWidth}
+                    className="p-3"
+                  >
+                    Ação
+                  </ResizableTh>
+                  <ResizableTh
+                    colId="user_name"
+                    widthPx={auditCols.getColWidth('user_name')}
+                    isResizing={auditCols.activeDragCol === 'user_name'}
+                    hasExplicitWidth={auditCols.hasExplicitWidth('user_name')}
+                    onResizeStart={auditCols.startResize}
+                    onResetColumn={auditCols.resetColumn}
+                    onNudgeColumn={auditCols.nudgeColumnWidth}
+                    className="p-3"
+                  >
+                    Usuário
+                  </ResizableTh>
+                  <ResizableTh
+                    colId="sector"
+                    widthPx={auditCols.getColWidth('sector')}
+                    isResizing={auditCols.activeDragCol === 'sector'}
+                    hasExplicitWidth={auditCols.hasExplicitWidth('sector')}
+                    onResizeStart={auditCols.startResize}
+                    onResetColumn={auditCols.resetColumn}
+                    onNudgeColumn={auditCols.nudgeColumnWidth}
+                    className="p-3 hidden sm:table-cell"
+                  >
+                    Setor
+                  </ResizableTh>
+                  <ResizableTh
+                    colId="target_type"
+                    widthPx={auditCols.getColWidth('target_type')}
+                    isResizing={auditCols.activeDragCol === 'target_type'}
+                    hasExplicitWidth={auditCols.hasExplicitWidth('target_type')}
+                    onResizeStart={auditCols.startResize}
+                    onResetColumn={auditCols.resetColumn}
+                    onNudgeColumn={auditCols.nudgeColumnWidth}
+                    className="p-3 hidden md:table-cell"
+                  >
+                    Alvo
+                  </ResizableTh>
+                  <ResizableTh
+                    colId="details"
+                    widthPx={auditCols.getColWidth('details')}
+                    isResizing={auditCols.activeDragCol === 'details'}
+                    isLastColumn
+                    hasExplicitWidth={auditCols.hasExplicitWidth('details')}
+                    onResizeStart={auditCols.startResize}
+                    onResetColumn={auditCols.resetColumn}
+                    onNudgeColumn={auditCols.nudgeColumnWidth}
+                    className="p-3 hidden lg:table-cell"
+                  >
+                    Detalhes Técnicos
+                  </ResizableTh>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono text-[11px]">
                 {filteredLogs.map(log => (
                   <tr key={log.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors">
-                    <td className="p-3 text-slate-600 dark:text-slate-400 font-medium whitespace-nowrap tabular-nums">
+                    <td className="p-3 text-slate-600 dark:text-slate-400 font-medium whitespace-nowrap tabular-nums truncate">
                       {new Date(log.created_at).toLocaleString('pt-BR')}
                     </td>
-                    <td className="p-3">
+                    <td className="p-3 truncate">
                       <span className={`font-mono text-[10px] font-bold ${
                         log.action.includes('UPLOAD') || log.action.includes('DOWNLOAD')
                           ? 'text-blue-600 dark:text-blue-400'
@@ -786,10 +931,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         {log.action}
                       </span>
                     </td>
-                    <td className="p-3 font-sans font-semibold text-slate-900 dark:text-slate-100">{log.user_name}</td>
-                    <td className="p-3 font-sans font-medium text-slate-600 dark:text-slate-300 hidden sm:table-cell">{log.sector}</td>
-                    <td className="p-3 font-sans font-medium text-slate-500 dark:text-slate-400 hidden md:table-cell">{log.target_type}</td>
-                    <td className="p-3 font-mono text-slate-500 dark:text-slate-400 font-normal max-w-xs truncate hidden lg:table-cell" title={JSON.stringify(log.details)}>
+                    <td className="p-3 font-sans font-semibold text-slate-900 dark:text-slate-100 truncate" title={log.user_name}>{log.user_name}</td>
+                    <td className="p-3 font-sans font-medium text-slate-600 dark:text-slate-300 hidden sm:table-cell truncate">{log.sector}</td>
+                    <td className="p-3 font-sans font-medium text-slate-500 dark:text-slate-400 hidden md:table-cell truncate">{log.target_type}</td>
+                    <td className="p-3 font-mono text-slate-500 dark:text-slate-400 font-normal truncate hidden lg:table-cell" title={JSON.stringify(log.details)}>
                       {JSON.stringify(log.details)}
                     </td>
                   </tr>
@@ -823,6 +968,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           profiles={profiles}
           onCountChange={onInadimplenciaCountChange}
           onAuditLog={onInadimplenciaAuditLog}
+        />
+      )}
+
+      {/* TAB 7: TRANSIÇÃO ESCALA 5x2 & EC 141/2026 */}
+      {activeTab === 'escala5x2' && (
+        <Escala5x2AdminPanel
+          currentUser={currentUser}
+          profiles={profiles}
+          onAuditLog={(action, details) => {
+            onAuditLog?.({ action, ...details });
+          }}
         />
       )}
 

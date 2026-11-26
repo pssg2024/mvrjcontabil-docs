@@ -88,6 +88,7 @@ interface FileManagerProps {
   onLogFileDownload?: (file: DocumentFile) => void;
   externalSearchQuery?: string;
   onClearExternalSearch?: () => void;
+  onOpenEscalaModal?: () => void;
 }
 
 export const FileManager: React.FC<FileManagerProps> = ({
@@ -117,6 +118,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
   onOpenCompanyModal,
   externalSearchQuery,
   onClearExternalSearch,
+  onOpenEscalaModal,
 }) => {
   const [currentFolderId, setCurrentFolderId] = useState<string | null>(null);
   const [selectedSector, setSelectedSector] = useState<Sector | 'ALL'>('ALL');
@@ -871,6 +873,38 @@ export const FileManager: React.FC<FileManagerProps> = ({
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* EC 141 / Fim da Escala 6x1 & Banco de Horas Banner Card */}
+      {onOpenEscalaModal && !searchQuery && !currentFolderId && (
+        <div className="bg-gradient-to-r from-[#0B1736] via-[#132450] to-[#1B357B] border border-[#DFB76C]/35 rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="p-3 rounded-xl bg-[#DFB76C]/20 border border-[#DFB76C]/40 text-[#DFB76C] shrink-0">
+              <Calendar className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-sm sm:text-base font-extrabold text-white tracking-tight">
+                  Guia Técnico Oficial: Fim da Escala 6x1 &amp; Emenda Constitucional 141/2026
+                </h3>
+                <span className="px-2 py-0.5 rounded-full bg-[#DFB76C] text-slate-950 text-[10px] font-black uppercase tracking-wider">
+                  Novo Regulamento
+                </span>
+              </div>
+              <p className="text-xs text-slate-200 mt-1 leading-relaxed max-w-2xl">
+                Consulte as regras completas da transição para o modelo 5x2 (40h semanais), novo divisor salarial (200), DSR, regras do banco de horas e o plano de ação prático para o Departamento Pessoal e eSocial.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenEscalaModal}
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-b from-[#ECD292] via-[#DFB76C] to-[#C99C42] hover:brightness-105 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer shrink-0"
+          >
+            <span>Ver Guia Completo &amp; Detalhes</span>
+            <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+          </button>
         </div>
       )}
 

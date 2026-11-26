@@ -22,7 +22,8 @@ import {
   X,
   CloudDownload,
   Trash2,
-  BadgeDollarSign
+  BadgeDollarSign,
+  Calendar
 } from 'lucide-react';
 import { UserProfile, StorageMetrics, AuthHeaderConfig } from '../types';
 import { UserAvatar } from './UserAvatar';
@@ -30,8 +31,8 @@ import { UserAvatar } from './UserAvatar';
 export interface SidebarProps {
   currentUser: UserProfile;
   activeView: 'drive' | 'admin';
-  activeAdminTab?: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia';
-  onNavigate: (view: 'drive' | 'admin', adminTab?: 'pending' | 'users' | 'mural' | 'audit' | 'inadimplencia') => void;
+  activeAdminTab?: 'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia' | 'escala5x2';
+  onNavigate: (view: 'drive' | 'admin', adminTab?: 'pending' | 'users' | 'mural' | 'audit' | 'inadimplencia' | 'escala5x2') => void;
   onNavigateHome: () => void;
   onOpenCompanyManager: () => void;
   onOpenCompanyModal: () => void;
@@ -41,6 +42,7 @@ export interface SidebarProps {
   onOpenPortalsDrawer: () => void;
   onOpenSpedImporter?: () => void;
   onOpenManualModal: () => void;
+  onOpenEscalaModal: () => void;
   onOpenBackgroundModal: () => void;
   onOpenRecycleBin?: () => void;
   trashCount?: number;
@@ -69,6 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenPortalsDrawer,
   onOpenSpedImporter,
   onOpenManualModal,
+  onOpenEscalaModal,
   onOpenBackgroundModal,
   onOpenRecycleBin,
   trashCount = 0,
@@ -501,6 +504,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         )}
                       </button>
 
+                      {/* Gestão Escala 5x2 (EC 141) */}
+                      <button
+                        type="button"
+                        id="sidebar-btn-admin-escala5x2"
+                        onClick={() => handleLinkClick(() => onNavigate('admin', 'escala5x2'))}
+                        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer group text-left ${
+                          activeView === 'admin' && activeAdminTab === 'escala5x2'
+                            ? 'bg-[#DFB76C]/20 text-white border border-[#DFB76C]/40'
+                            : 'text-slate-300 hover:bg-slate-800/50 hover:text-white'
+                        }`}
+                        title="Painel Administrativo da Transição Escala 5x2 & EC 141"
+                      >
+                        <Calendar 
+                          className={`w-4 h-4 transition-colors shrink-0 ${
+                            activeView === 'admin' && activeAdminTab === 'escala5x2'
+                              ? 'text-[#DFB76C]'
+                              : 'text-[#DFB76C]/85 group-hover:text-[#DFB76C]'
+                          }`} 
+                          strokeWidth={1.75} 
+                        />
+                        <span className="truncate">Transição 5x2 (Admin)</span>
+                      </button>
+
                       {/* Relatórios & Auditoria */}
                       <button
                         type="button"
@@ -563,7 +589,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
 
           {/* Section: DOCUMENTAÇÃO */}
-          <div>
+          <div className="space-y-1">
             <button
               type="button"
               id="sidebar-btn-manual"
@@ -576,6 +602,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 strokeWidth={1.75} 
               />
               {!isCollapsed && <span className="truncate">Manual / Documentação</span>}
+            </button>
+
+            <button
+              type="button"
+              id="sidebar-btn-escala-ec141"
+              onClick={() => handleLinkClick(onOpenEscalaModal)}
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800/50 hover:text-white transition-colors cursor-pointer group text-left"
+              title="Guia Fim da Escala 6x1 & EC 141"
+            >
+              <Calendar 
+                className="w-4 h-4 text-[#DFB76C] group-hover:scale-110 transition-transform shrink-0" 
+                strokeWidth={1.75} 
+              />
+              {!isCollapsed && <span className="truncate">Escala 6x1 & EC 141</span>}
             </button>
           </div>
 

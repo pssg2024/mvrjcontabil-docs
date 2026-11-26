@@ -13,10 +13,20 @@ import {
   Sparkles,
   ShieldCheck,
   X,
-  Radio
+  Radio,
+  Calendar,
+  AlertTriangle
 } from 'lucide-react';
 import { AvisoItem, UserProfile } from '../types';
 import { fetchAvisos, deleteAviso, subscribeAvisosRealtime } from '../lib/avisos-service';
+import {
+  getEscalaAlertSettings,
+  getUpcomingCriticalMilestones,
+  formatCountdownLabel,
+  subscribeEscala5x2Sync,
+  EscalaAlertSettings,
+  CriticalTransitionMilestone,
+} from '../lib/escala5x2-service';
 import { ModalNovoAviso } from './ModalNovoAviso';
 import { ModalConfirmarSenhaExclusao } from './ModalConfirmarSenhaExclusao';
 
@@ -47,6 +57,12 @@ export const WidgetAvisos: React.FC<WidgetAvisosProps> = ({
 
   // Modal de senha para exclusão direta
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+
+  // Destaque de datas críticas da transição 5x2 no mural
+  const [escalaSettings, setEscalaSettings] = useState<EscalaAlertSettings>(() => getEscalaAlertSettings());
+  const [criticalMilestones, setCriticalMilestones] = useState<Array<CriticalTransitionMilestone & { daysRemaining: number }>>(() =>
+    getUpcomingCriticalMilestones(getEscalaAlertSettings().alertThresholdDays)
+  );
 
   // Verificação rigorosa de permissão administrativa
   const userIsAdmin = 
@@ -108,9 +124,19 @@ export const WidgetAvisos: React.FC<WidgetAvisosProps> = ({
       }
     );
 
+    const refreshEscalaHighlights = () => {
+      const settings = getEscalaAlertSettings();
+      setEscalaSettings(settings);
+      setCriticalMilestones(getUpcomingCriticalMilestones(settings.alertThresholdDays));
+    };
+
+    refreshEscalaHighlights();
+    const unsubEscala = subscribeEscala5x2Sync(refreshEscalaHighlights);
+
     return () => {
       isMounted = false;
       unsubscribe();
+      unsubEscala();
     };
   }, []);
 
@@ -125,6 +151,13 @@ export const WidgetAvisos: React.FC<WidgetAvisosProps> = ({
   };
 
   const currentAviso = avisos[currentIndex] || avisos[0];
+  const isTransitionAviso = Boolean(
+    currentAviso &&
+      (/5x2|ec\s*141|6x1|16\/12\/2026|01\/12\/2026/i.test(currentAviso.titulo) ||
+        /5x2|ec\s*141|6x1/i.test(currentAviso.mensagem || (currentAviso as any).conteudo || ''))
+  );
+  const showMuralHighlight = escalaSettings.muralHighlightEnabled && criticalMilestones.length > 0;
+  const topMilestone = criticalMilestones[0];
 
   // Ações a partir do botão/menu "Novo"
   const handleOpenNewModal = () => {
@@ -209,36 +242,53 @@ export const WidgetAvisos: React.FC<WidgetAvisosProps> = ({
   // Faixa fina de uma linha para Mobile (Item 3)
   const renderSlimBar = () => {
     return (
-      <div 
-        onClick={() => setIsDetailModalOpen(true)}
-        className="w-full h-11 min-h-[44px] px-3.5 bg-[#091124] border border-slate-800 rounded-2xl flex items-center justify-between gap-2.5 text-white shadow-xs cursor-pointer active:bg-slate-900 transition-colors"
-      >
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          {/* Ponto azul */}
-          <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0 shadow-[0_0_6px_rgba(96,165,250,0.9)]" />
-          
-          {/* Rótulo COMUNICADO */}
-          <span className="text-[10px] font-black uppercase tracking-wider text-blue-300 shrink-0">
-            COMUNICADO
-          </span>
-          
-          {/* Título cortado com reticências */}
-          <span className="text-xs text-slate-200 font-medium truncate min-w-0 flex-1">
-            {currentAviso?.titulo || 'Nenhum comunicado no momento'}
-          </span>
+      <div className="w-full space-y-1.5">
+        <div 
+          onClick={() => setIsDetailModalOpen(true)}
+          className={`w-full h-11 min-h-[44px] px-3.5 bg-[#091124] border rounded-2xl flex items-center justify-between gap-2.5 text-white shadow-xs cursor-pointer active:bg-slate-900 transition-colors ${
+            showMuralHighlight || isTransitionAviso ? 'border-[#DFB76C]/50' : 'border-slate-800'
+          }`}
+        >
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            {/* Ponto indicador */}
+            <span className={`w-2 h-2 rounded-full shrink-0 ${showMuralHighlight || isTransitionAviso ? 'bg-[#DFB76C] shadow-[0_0_6px_rgba(223,183,108,0.9)]' : 'bg-blue-400 shadow-[0_0_6px_rgba(96,165,250,0.9)]'}`} />
+            
+            {/* Rótulo */}
+            <span className={`text-[10px] font-black uppercase tracking-wider shrink-0 ${isTransitionAviso ? 'text-[#DFB76C]' : 'text-blue-300'}`}>
+              {isTransitionAviso ? 'TRANSIÇÃO 5x2' : 'COMUNICADO'}
+            </span>
+            
+            {/* Título cortado com reticências */}
+            <span className="text-xs text-slate-200 font-medium truncate min-w-0 flex-1">
+              {currentAviso?.titulo || (topMilestone ? `${topMilestone.dateLabel} · ${topMilestone.shortTitle}` : 'Nenhum comunicado no momento')}
+            </span>
+          </div>
+
+          {/* Link Ver mais em dourado */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsDetailModalOpen(true);
+            }}
+            className="text-[#DFB76C] hover:text-[#f3cd85] font-bold text-xs shrink-0 cursor-pointer min-h-[44px] flex items-center px-1"
+          >
+            Ver mais
+          </button>
         </div>
 
-        {/* Link Ver mais em dourado */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsDetailModalOpen(true);
-          }}
-          className="text-[#DFB76C] hover:text-[#f3cd85] font-bold text-xs shrink-0 cursor-pointer min-h-[44px] flex items-center px-1"
-        >
-          Ver mais
-        </button>
+        {showMuralHighlight && topMilestone && (
+          <div className="px-3 py-1.5 rounded-xl bg-[#DFB76C]/15 border border-[#DFB76C]/40 flex items-center justify-between gap-2 text-[11px]">
+            <div className="flex items-center gap-1.5 min-w-0 text-amber-100">
+              <Calendar className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
+              <span className="font-mono tabular-nums font-bold text-[#DFB76C] shrink-0">{topMilestone.dateLabel}</span>
+              <span className="truncate">{topMilestone.shortTitle}</span>
+            </div>
+            <span className="font-mono tabular-nums text-[10px] font-bold text-rose-200 bg-rose-500/20 border border-rose-400/40 px-1.5 py-0.5 rounded shrink-0">
+              {formatCountdownLabel(topMilestone.daysRemaining)}
+            </span>
+          </div>
+        )}
       </div>
     );
   };
@@ -247,7 +297,11 @@ export const WidgetAvisos: React.FC<WidgetAvisosProps> = ({
   const renderCard = () => (
     <div 
       id="widget-mural-avisos"
-      className="bg-gradient-to-br from-white/[0.13] via-white/[0.08] to-white/[0.04] backdrop-blur-xl border border-white/20 hover:border-white/30 rounded-2xl p-4 sm:p-4.5 w-full shadow-xl shadow-[#0B1736]/40 flex flex-col justify-between gap-3 text-white transition-all select-none min-h-[165px] relative overflow-visible group"
+      className={`bg-gradient-to-br from-white/[0.13] via-white/[0.08] to-white/[0.04] backdrop-blur-xl rounded-2xl p-4 sm:p-4.5 w-full shadow-xl shadow-[#0B1736]/40 flex flex-col justify-between gap-3 text-white transition-all select-none min-h-[165px] relative overflow-visible group ${
+        showMuralHighlight || isTransitionAviso
+          ? 'border border-[#DFB76C]/50 hover:border-[#DFB76C]/80'
+          : 'border border-white/20 hover:border-white/30'
+      }`}
       role="region"
       aria-label="Mural de Avisos Internos em Tempo Real"
     >
@@ -255,21 +309,62 @@ export const WidgetAvisos: React.FC<WidgetAvisosProps> = ({
         <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400/5 rounded-full blur-2xl group-hover:bg-amber-400/10 transition-colors" />
       </div>
 
+      {showMuralHighlight && criticalMilestones.length > 0 && (
+        <div className="relative z-10 rounded-xl bg-[#091124]/85 border border-[#DFB76C]/45 px-3 py-2 flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#DFB76C]">
+              <AlertTriangle className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
+              <span>Datas Críticas · Transição 5x2 (EC 141)</span>
+            </span>
+            <span className="text-[10px] font-mono tabular-nums text-amber-200/90 font-semibold">
+              {criticalMilestones.length} marco(s) próximo(s)
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {criticalMilestones.slice(0, 3).map((m) => (
+              <div
+                key={m.id}
+                title={m.description}
+                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-medium ${
+                  m.daysRemaining <= 7
+                    ? 'bg-rose-500/20 border-rose-400/45 text-rose-100'
+                    : 'bg-amber-500/15 border-[#DFB76C]/40 text-amber-100'
+                }`}
+              >
+                <span className="font-mono tabular-nums font-bold text-[#DFB76C]">{m.dateLabel}</span>
+                <span className="truncate max-w-[165px]">{m.shortTitle.replace(/^\d{2}\/\d{2}\/\d{4}\s*[—-]\s*/, '')}</span>
+                <span className="font-mono tabular-nums text-[10px] font-bold opacity-90">
+                  ({formatCountdownLabel(m.daysRemaining)})
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {currentAviso ? (
         <>
           <div className="flex items-center justify-between gap-2 w-full relative z-10">
-            {(() => {
-              const b = getBadgeStyle(currentAviso.tipo);
-              return (
-                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold font-mono tracking-wider shadow-xs backdrop-blur-md shrink-0 ${b.bg}`}>
-                  <span className="relative flex h-2 w-2">
-                    <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${b.dot} opacity-75`}></span>
-                    <span className={`relative inline-flex rounded-full h-2 w-2 ${b.dot}`}></span>
+            <div className="flex items-center gap-1.5 min-w-0">
+              {(() => {
+                const b = getBadgeStyle(currentAviso.tipo);
+                return (
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold font-mono tracking-wider shadow-xs backdrop-blur-md shrink-0 ${b.bg}`}>
+                    <span className="relative flex h-2 w-2">
+                      <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${b.dot} opacity-75`}></span>
+                      <span className={`relative inline-flex rounded-full h-2 w-2 ${b.dot}`}></span>
+                    </span>
+                    <span>{b.label}</span>
                   </span>
-                  <span>{b.label}</span>
+                );
+              })()}
+              {isTransitionAviso && (
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#DFB76C]/45 bg-[#DFB76C]/15 text-[#DFB76C] text-[10px] font-bold uppercase tracking-wider shrink-0">
+                  <Calendar className="w-3 h-3" />
+                  <span>Escala 5x2</span>
                 </span>
-              );
-            })()}
+              )}
+            </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
               {avisos.length > 1 && (

@@ -20,6 +20,7 @@ import { UserManualModal } from './components/UserManualModal';
 import { SalaryCalculatorModal } from './components/SalaryCalculatorModal';
 import { SpedImporterModal } from './components/SpedImporterModal';
 import { RecycleBinModal } from './components/RecycleBinModal';
+import { EscalaEC141Modal } from './components/EscalaEC141Modal';
 import { MvrjAssistantWidget } from './components/MvrjAssistantWidget';
 import { UserAvatar, normalizeAvatarUrl } from './components/UserAvatar';
 import { ToastContainer } from './components/ToastContainer';
@@ -66,6 +67,13 @@ import {
   fetchProfilesFromApi
 } from './lib/storage-service';
 import { fetchInadimplenciaData, subscribeInadimplenciaSync } from './lib/inadimplencia-service';
+import {
+  getEscalaAlertSettings,
+  getUpcomingCriticalMilestones,
+  loadCollaboratorTransitions,
+  getPendingCriticalCollaborators,
+  formatCountdownLabel,
+} from './lib/escala5x2-service';
 import { getAuthHeaders, getStoredSessionToken, issueServerSessionToken, saveSessionCredentials } from './lib/auth-session';
 import { getSupabase } from './lib/supabase';
 
@@ -174,7 +182,7 @@ export default function App() {
 
   // Navigation & Modals
   const [activeView, setActiveView] = useState<'drive' | 'admin'>('drive');
-  const [adminInitialTab, setAdminInitialTab] = useState<'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia'>('pending');
+  const [adminInitialTab, setAdminInitialTab] = useState<'pending' | 'matrix' | 'users' | 'audit' | 'appearance' | 'inadimplencia' | 'escala5x2'>('pending');
   const [inadimplenciaCount, setInadimplenciaCount] = useState(0);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [isSqlModalOpen, setIsSqlModalOpen] = useState(false);
@@ -220,6 +228,7 @@ export default function App() {
   const [isInvoiceEmissionOpen, setIsInvoiceEmissionOpen] = useState(false);
   const [isSefazModuleOpen, setIsSefazModuleOpen] = useState(false);
   const [isManualModalOpen, setIsManualModalOpen] = useState(false);
+  const [isEscalaModalOpen, setIsEscalaModalOpen] = useState(false);
   const [isSalaryCalculatorOpen, setIsSalaryCalculatorOpen] = useState(false);
   const [isSpedImporterOpen, setIsSpedImporterOpen] = useState(false);
   const [isRecycleBinOpen, setIsRecycleBinOpen] = useState(false);
@@ -246,6 +255,50 @@ export default function App() {
       })
       .catch(() => {});
   }, []);
+
+  // Lembrete automático via toast sobre datas críticas de transição para escala 5x2 (EC 141)
+  useEffect(() => {
+    if (!currentUser) return;
+    const isAuthorized =
+      currentUser.status === 'active' || currentUser.status === 'approved';
+    const isAdminOrDp =
+      currentUser.role === 'admin' ||
+      (currentUser.role as string) === 'ADMIN' ||
+      currentUser.sector === 'Diretoria' ||
+      currentUser.sector === 'Departamento Pessoal';
+
+    if (!isAuthorized || !isAdminOrDp) return;
+
+    try {
+      if (sessionStorage.getItem('mvrj_escala5x2_toast_sent') === '1') return;
+      const settings = getEscalaAlertSettings();
+      if (!settings.autoToastEnabled) return;
+
+      const upcoming = getUpcomingCriticalMilestones(settings.alertThresholdDays);
+      if (upcoming.length === 0) return;
+
+      const transitions = loadCollaboratorTransitions(profiles);
+      const pendingCollabs = getPendingCriticalCollaborators(profiles, transitions, settings.alertThresholdDays);
+      const nearest = upcoming[0];
+
+      const timer = setTimeout(() => {
+        const collabPart =
+          pendingCollabs.length > 0
+            ? ` ${pendingCollabs.length} colaborador(es) com aditivo/S-2206 pendente.`
+            : '';
+        showToast(
+          `Transição 5x2 (EC 141): ${nearest.dateLabel} (${formatCountdownLabel(nearest.daysRemaining)}) — ${nearest.shortTitle}.${collabPart}`,
+          nearest.daysRemaining <= 7 ? 'warning' : 'info',
+          { title: 'Lembrete Crítico · Escala 5x2', duration: 7500 }
+        );
+        try {
+          sessionStorage.setItem('mvrj_escala5x2_toast_sent', '1');
+        } catch {}
+      }, 1200);
+
+      return () => clearTimeout(timer);
+    } catch {}
+  }, [currentUser, profiles]);
 
   useEffect(() => {
     if (!currentUser || (currentUser.role !== 'admin' && currentUser.sector !== 'Diretoria')) return;
@@ -1622,7 +1675,7 @@ export default function App() {
             activeAdminTab={adminInitialTab}
             onNavigate={(view, tab) => {
               setActiveView(view);
-              if (tab === 'users' || tab === 'audit' || tab === 'inadimplencia' || tab === 'pending') {
+              if (tab === 'users' || tab === 'audit' || tab === 'inadimplencia' || tab === 'pending' || tab === 'escala5x2') {
                 setAdminInitialTab(tab);
               } else if (tab === 'mural') {
                 setAdminInitialTab('pending');
@@ -1643,6 +1696,7 @@ export default function App() {
             onOpenPortalsDrawer={() => setIsPortalsDrawerOpen(true)}
             onOpenSpedImporter={() => setIsSpedImporterOpen(true)}
             onOpenManualModal={() => setIsManualModalOpen(true)}
+            onOpenEscalaModal={() => setIsEscalaModalOpen(true)}
             onOpenBackgroundModal={() => {
               setIsBackgroundModalOpen(true);
             }}
@@ -2051,6 +2105,12 @@ export default function App() {
           notifyBroadcastSync();
         }}
         onPreviewFile={(file) => setViewingFile(file)}
+      />
+
+      {/* Guia Escala 6x1 & EC 141 Modal */}
+      <EscalaEC141Modal
+        isOpen={isEscalaModalOpen}
+        onClose={() => setIsEscalaModalOpen(false)}
       />
 
       {/* Manual do Usuário e Guia Operacional Modal */}
