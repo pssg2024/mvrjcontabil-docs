@@ -90,7 +90,7 @@ const SYNC_EVENT_NAME = 'mvrj-escala5x2-sync';
 const BROADCAST_NAME = 'mvrj-escala5x2-channel';
 
 const DEFAULT_ALERT_SETTINGS: EscalaAlertSettings = {
-  autoToastEnabled: true,
+  autoToastEnabled: false,
   muralHighlightEnabled: true,
   alertThresholdDays: 30,
 };

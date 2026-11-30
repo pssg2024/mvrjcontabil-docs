@@ -5,7 +5,7 @@ import {
   FileText, 
   Image as ImageIcon, 
   CheckCircle2, 
-  Sparkles, 
+  Loader2, 
   ArrowRight, 
   AlertCircle,
   FolderTree,
@@ -590,7 +590,7 @@ export const FileUploadModal: React.FC<FileUploadModalProps> = ({
                 onChange={(e) => setSelectedFolderId(e.target.value)}
                 className="w-full h-9 sm:h-10 px-3 pl-9 text-xs text-slate-950 bg-white border border-slate-300 rounded-xl focus:border-[#1B357B] focus:ring-1 focus:ring-[#1B357B] outline-none transition-all font-bold truncate cursor-pointer shadow-2xs"
               >
-                <option value="root">📁 Raiz do GED (Diretório Principal)</option>
+                <option value="root">Raiz do GED (Diretório Principal)</option>
                 {accessibleFolders.map(folder => (
                   <option key={folder.id} value={folder.id}>
                     {folder.sector} » {folder.name}
@@ -697,8 +697,8 @@ export const FileUploadModal: React.FC<FileUploadModalProps> = ({
                       </p>
                       <div className="flex flex-wrap gap-1.5 pt-0.5 max-h-24 overflow-y-auto">
                         {subfolderSummary.map((sp, idx) => (
-                          <span key={idx} className="inline-flex items-center gap-1 bg-white border border-blue-200 px-2 py-0.5 rounded-md font-mono text-[10px] text-blue-950 shadow-2xs font-semibold">
-                            📁 {sp}
+                          <span key={idx} className="inline-flex items-center gap-1 bg-white border border-blue-200 px-2 py-0.5 rounded-md text-[10px] text-blue-950 shadow-2xs font-semibold">
+                            {sp}
                           </span>
                         ))}
                       </div>
@@ -812,14 +812,14 @@ export const FileUploadModal: React.FC<FileUploadModalProps> = ({
                 <div className="space-y-1.5 pt-1">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                     <span className="flex items-center space-x-1.5 min-w-0">
-                      <Sparkles className="w-3.5 h-3.5 text-[#1B357B] animate-spin shrink-0" />
+                      <Loader2 className="w-3.5 h-3.5 text-[#1B357B] animate-spin shrink-0" />
                       <span className="text-[11px] truncate font-medium text-slate-800">
                         {pipelineStatusText || (selectedFiles.length > 1 
                           ? `Enviando arquivo ${currentUploadIndex} de ${selectedFiles.length}...`
                           : 'Processando e gravando no Cloudflare R2...')}
                       </span>
                     </span>
-                    <span className="text-[11px] font-mono">{uploadProgress > 0 ? `${uploadProgress}%` : '...'}</span>
+                    <span className="text-[11px] tabular-nums">{uploadProgress > 0 ? `${uploadProgress}%` : '...'}</span>
                   </div>
 
                   <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
@@ -839,7 +839,7 @@ export const FileUploadModal: React.FC<FileUploadModalProps> = ({
               {optimizationStage === 'finished' && (
                 <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs py-2 px-3 rounded-xl flex items-center gap-2 font-medium animate-in fade-in duration-200">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>✓ {selectedFiles.length > 1 ? 'Pasta e documentos gravados com sucesso!' : 'Documento gravado e indexado com sucesso!'}</span>
+                  <span>{selectedFiles.length > 1 ? 'Pasta e documentos gravados com sucesso!' : 'Documento gravado e indexado com sucesso!'}</span>
                 </div>
               )}
             </div>

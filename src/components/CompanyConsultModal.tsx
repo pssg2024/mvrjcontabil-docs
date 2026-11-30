@@ -161,7 +161,7 @@ export const CompanyConsultModal: React.FC<CompanyConsultModalProps> = ({
     if (upper === 'ATIVA') {
       return (
         <span className="bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-bold text-xs px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
           ATIVA
         </span>
       );

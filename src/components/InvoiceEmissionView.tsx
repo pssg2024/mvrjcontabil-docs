@@ -16,7 +16,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Package,
-  Sparkles,
   Percent,
   CloudDownload,
   ShieldCheck,
@@ -755,7 +754,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                       >
                         {companies.map(c => (
                           <option key={c.id} value={c.id}>
-                            {c.razao_social} ({formatCnpj(c.cnpj)}) {c.certificate_filename ? '✓ Certificado A1' : ''}
+                            {c.razao_social} ({formatCnpj(c.cnpj)}) {c.certificate_filename ? '— Certificado A1' : ''}
                           </option>
                         ))}
                       </select>
@@ -774,7 +773,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                       >
                         {folders.map(f => (
                           <option key={f.id} value={f.id}>
-                            📁 {f.name} ({f.sector})
+                            {f.name} ({f.sector})
                           </option>
                         ))}
                       </select>
@@ -786,7 +785,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                         <label htmlFor="input-chave-acesso" className="text-xs font-bold text-slate-200">
                           Digite ou Cole a Chave de Acesso:
                         </label>
-                        <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded ${
+                        <span className={`text-[11px] tabular-nums font-bold px-2 py-0.5 rounded ${
                           decodedKey?.validLength
                             ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                             : 'bg-slate-800 text-slate-400'
@@ -803,7 +802,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                           value={pullKey}
                           onChange={(e) => setPullKey(e.target.value)}
                           placeholder="Ex: 3524 1059 1433 4500 0147 5500 1000 0010 8712 3573 6824"
-                          className="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-xs sm:text-sm font-mono tracking-wider text-[#DFB76C] placeholder:text-slate-600 focus:border-[#DFB76C] focus:outline-none focus:ring-2 focus:ring-[#DFB76C]/20 transition"
+                          className="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-xs sm:text-sm tabular-nums tracking-wider text-[#DFB76C] placeholder:text-slate-600 focus:border-[#DFB76C] focus:outline-none focus:ring-2 focus:ring-[#DFB76C]/20 transition"
                         />
                         {pullKey && (
                           <button
@@ -826,23 +825,23 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setPullKey('35241059143345000147550010000010871235736824')}
-                          className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-mono text-slate-300 border border-slate-700 hover:border-[#DFB76C] transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] text-slate-300 border border-slate-700 hover:border-[#DFB76C] transition cursor-pointer"
                         >
-                          🍺 Nota Saída Renatinho (Venda)
+                          Nota Saída Renatinho (Venda)
                         </button>
                         <button
                           type="button"
                           onClick={() => setPullKey('35241019345892000144550010000045211839201948')}
-                          className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-mono text-slate-300 border border-slate-700 hover:border-[#DFB76C] transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] text-slate-300 border border-slate-700 hover:border-[#DFB76C] transition cursor-pointer"
                         >
-                          📦 Compra Bebidas (Entrada)
+                          Compra Bebidas (Entrada)
                         </button>
                         <button
                           type="button"
                           onClick={() => setPullKey('33241028109432000118550010000078901928374652')}
-                          className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-mono text-slate-300 border border-slate-700 hover:border-[#DFB76C] transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] text-slate-300 border border-slate-700 hover:border-[#DFB76C] transition cursor-pointer"
                         >
-                          🏢 Fornecedor Alimentos (Entrada)
+                          Fornecedor Alimentos (Entrada)
                         </button>
                       </div>
                     </div>
@@ -874,7 +873,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                   <div className="bg-slate-800/60 rounded-2xl p-5 border border-slate-700/60 space-y-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-[#DFB76C]" />
+                        <FileCheck className="w-4 h-4 text-[#DFB76C]" />
                         Decodificação Automática MOC / SEFAZ
                       </h4>
                       {decodedKey?.validLength ? (
@@ -901,7 +900,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
 
                       <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
                         <span className="text-slate-400">CNPJ do Emitente:</span>
-                        <span className="font-mono font-bold text-[#DFB76C]">{decodedKey?.cnpjEmitente || '—'}</span>
+                        <span className="tabular-nums font-bold text-[#DFB76C]">{decodedKey?.cnpjEmitente || '—'}</span>
                       </div>
 
                       <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
@@ -937,7 +936,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
               {/* Instructions banner */}
               <div className="rounded-xl border border-teal-500/25 bg-teal-950/20 p-4 flex items-start gap-3">
-                <Sparkles className="h-5 w-5 text-teal-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="h-5 w-5 text-teal-400 shrink-0 mt-0.5" />
                 <div className="text-xs text-slate-300 space-y-1">
                   <p className="font-semibold text-teal-300">
                     Sincronização Direta com o Ambiente Nacional DF-e da SEFAZ
@@ -971,7 +970,7 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                       >
                         {companies.map(c => (
                           <option key={c.id} value={c.id}>
-                            {c.razao_social} ({formatCnpj(c.cnpj)}) {c.certificate_filename ? '✓ Certificado A1' : '⚠ Sem Certificado'}
+                            {c.razao_social} ({formatCnpj(c.cnpj)}) {c.certificate_filename ? '— Certificado A1' : '— Sem Certificado'}
                           </option>
                         ))}
                       </select>
@@ -1123,14 +1122,14 @@ export const InvoiceEmissionView: React.FC<InvoiceEmissionViewProps> = ({
                           <div className="space-y-1.5 text-xs">
                             <div className="flex items-center justify-between text-slate-300">
                               <span className="text-slate-400">Arquivo .pfx:</span>
-                              <span className="font-mono text-emerald-300 font-medium truncate max-w-[200px]" title={selectedCompany.certificate_filename || 'certificado.pfx'}>
+                              <span className="text-emerald-300 font-medium truncate max-w-[200px]" title={selectedCompany.certificate_filename || 'certificado.pfx'}>
                                 {selectedCompany.certificate_filename || 'certificado.pfx'}
                               </span>
                             </div>
                             <div className="flex items-center justify-between text-slate-300">
                               <span className="text-slate-400">Senha:</span>
-                              <span className="text-emerald-400 font-mono">
-                                {hasPassword ? '•••••••• (Configurada)' : '⚠ Não informada'}
+                              <span className="text-emerald-400 tabular-nums">
+                                {hasPassword ? '•••••••• (Configurada)' : 'Não informada'}
                               </span>
                             </div>
                             <div className="flex items-center justify-between text-slate-300">

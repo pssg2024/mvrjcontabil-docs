@@ -417,8 +417,8 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
         <div className="p-4 rounded-xl bg-[#091124] border border-slate-800">
           <span className="text-xs text-slate-400 font-medium block">Limite Semanal</span>
           <div className="mt-1 flex items-baseline gap-2">
-            <strong className="text-xl font-bold font-mono tabular-nums text-white">44h → 40h</strong>
-            <span className="text-xs font-mono tabular-nums text-[#DFB76C]">(-4h/sem)</span>
+            <strong className="text-xl font-bold tabular-nums text-white">44h → 40h</strong>
+            <span className="text-xs tabular-nums text-[#DFB76C]">(-4h/sem)</span>
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">42h na transição c/ CCT ou ACT</span>
         </div>
@@ -426,8 +426,8 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
         <div className="p-4 rounded-xl bg-[#091124] border border-slate-800">
           <span className="text-xs text-slate-400 font-medium block">Divisor da Folha</span>
           <div className="mt-1 flex items-baseline gap-2">
-            <strong className="text-xl font-bold font-mono tabular-nums text-white">220 → 200</strong>
-            <span className="text-xs font-mono tabular-nums text-emerald-400">+10% hora</span>
+            <strong className="text-xl font-bold tabular-nums text-white">220 → 200</strong>
+            <span className="text-xs tabular-nums text-emerald-400">+10% hora</span>
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">Súmula 431/TST · Precedente 260</span>
         </div>
@@ -435,8 +435,8 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
         <div className="p-4 rounded-xl bg-[#091124] border border-slate-800">
           <span className="text-xs text-slate-400 font-medium block">Repousos (DSR)</span>
           <div className="mt-1 flex items-baseline gap-2">
-            <strong className="text-xl font-bold font-mono tabular-nums text-white">1 → 2 dias</strong>
-            <span className="text-xs font-mono tabular-nums text-amber-400">Sem redução salarial</span>
+            <strong className="text-xl font-bold tabular-nums text-white">1 → 2 dias</strong>
+            <span className="text-xs tabular-nums text-amber-400">Sem redução salarial</span>
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">1 preferencialmente aos domingos</span>
         </div>
@@ -444,10 +444,10 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
         <div className="p-4 rounded-xl bg-[#091124] border border-slate-800">
           <span className="text-xs text-slate-400 font-medium block">Equipes Adequadas</span>
           <div className="mt-1 flex items-baseline gap-2">
-            <strong className="text-xl font-bold font-mono tabular-nums text-white">
+            <strong className="text-xl font-bold tabular-nums text-white">
               {completedTransitionsCount}/{activeCollaborators.length}
             </strong>
-            <span className="text-xs font-mono tabular-nums text-rose-400">
+            <span className="text-xs tabular-nums text-rose-400">
               {pendingCollaborators.length} alerta(s)
             </span>
           </div>
@@ -520,7 +520,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
               </span>
             </div>
           </div>
-          <span className="font-mono tabular-nums text-[11px] text-slate-400 shrink-0">
+          <span className="tabular-nums text-[11px] text-slate-400 shrink-0">
             Janela de alerta: {alertSettings.alertThresholdDays} dias
           </span>
         </div>
@@ -550,7 +550,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-2 font-mono tabular-nums">
+                    <div className="flex items-center gap-2 tabular-nums">
                       <span className="font-bold text-white">{m.dateLabel}</span>
                       <span className="text-slate-500">·</span>
                       <span className={`font-semibold ${statusColor}`}>
@@ -640,7 +640,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                 <h4 className="text-xs sm:text-sm font-bold text-white">
                   Distribuição Semanal de Carga Horária e Repousos
                 </h4>
-                <span className="text-[11px] font-mono tabular-nums text-slate-400">Seg a Dom</span>
+                <span className="text-[11px] tabular-nums text-slate-400">Seg a Dom</span>
               </div>
 
               <div className="space-y-4">
@@ -670,7 +670,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                   <div key={row.label} className="space-y-2">
                     <div className="flex items-baseline justify-between gap-2 text-xs">
                       <span className="font-bold text-white">{row.label}</span>
-                      <span className="font-mono tabular-nums text-[11px] text-slate-400">{row.sub}</span>
+                      <span className="tabular-nums text-[11px] text-slate-400">{row.sub}</span>
                     </div>
 
                     {/* 7-day visual grid */}
@@ -688,7 +688,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                             }`}
                           >
                             <span className="block text-[9px] text-slate-400 font-semibold">{dayName}</span>
-                            <span className="block text-[11px] font-mono tabular-nums font-bold mt-0.5">
+                            <span className="block text-[11px] tabular-nums font-bold mt-0.5">
                               {cell}
                             </span>
                           </div>
@@ -750,7 +750,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                       textAnchor="middle"
                       fill="#94a3b8"
                       fontSize="11"
-                      fontFamily="JetBrains Mono, monospace"
+                      fontFamily="DM Sans, sans-serif"
                     >
                       {tick.label}
                     </text>
@@ -761,13 +761,13 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                 <text x="6" y="50" fill="#cbd5e1" fontSize="11" fontWeight="700">
                   6x1 · 6 dias (44h)
                 </text>
-                <rect x="110" y="34" width="350" height="24" rx="6" fill="#94a3b8" opacity="0.88" />
+                <rect x="110" y="34" width="350" height="24" rx="2" fill="#94a3b8" opacity="0.88" />
                 {/* Almoço 11h-12h */}
                 <rect x="278" y="34" width="42" height="24" fill="#0f172a" opacity="0.65" />
                 <text x="299" y="50" textAnchor="middle" fill="#cbd5e1" fontSize="9" fontWeight="600">
                   Almoço
                 </text>
-                <text x="468" y="50" fill="#ffffff" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+                <text x="468" y="50" fill="#ffffff" fontSize="11" fontFamily="DM Sans, sans-serif" fontWeight="700">
                   15h20
                 </text>
 
@@ -775,12 +775,12 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                 <text x="6" y="106" fill="#DFB76C" fontSize="11" fontWeight="700">
                   5x2 c/ CCT (42h)
                 </text>
-                <rect x="110" y="90" width="395" height="24" rx="6" fill="#DFB76C" />
+                <rect x="110" y="90" width="395" height="24" rx="2" fill="#DFB76C" />
                 <rect x="278" y="90" width="42" height="24" fill="#0f172a" opacity="0.55" />
                 <text x="299" y="106" textAnchor="middle" fill="#f8fafc" fontSize="9" fontWeight="600">
                   Almoço
                 </text>
-                <text x="512" y="106" fill="#DFB76C" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+                <text x="512" y="106" fill="#DFB76C" fontSize="11" fontFamily="DM Sans, sans-serif" fontWeight="700">
                   16h24
                 </text>
 
@@ -788,12 +788,12 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                 <text x="6" y="162" fill="#34d399" fontSize="11" fontWeight="700">
                   5x2 Padrão (40h)
                 </text>
-                <rect x="110" y="146" width="378" height="24" rx="6" fill="#10b981" />
+                <rect x="110" y="146" width="378" height="24" rx="2" fill="#10b981" />
                 <rect x="278" y="146" width="42" height="24" fill="#0f172a" opacity="0.55" />
                 <text x="299" y="162" textAnchor="middle" fill="#f8fafc" fontSize="9" fontWeight="600">
                   Almoço
                 </text>
-                <text x="495" y="162" fill="#34d399" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+                <text x="495" y="162" fill="#34d399" fontSize="11" fontFamily="DM Sans, sans-serif" fontWeight="700">
                   16h00
                 </text>
               </svg>
@@ -824,7 +824,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                     step="100"
                     value={baseSalaryInput}
                     onChange={(e) => setBaseSalaryInput(e.target.value)}
-                    className="w-28 px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs font-mono tabular-nums text-white focus:border-[#DFB76C] outline-none"
+                    className="w-28 px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs tabular-nums text-white focus:border-[#DFB76C] outline-none"
                   />
                 </div>
               </div>
@@ -856,7 +856,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                   <div key={item.label} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs gap-2">
                       <span className="font-semibold text-white">{item.label}</span>
-                      <span className={`font-mono tabular-nums font-bold ${item.textColor}`}>
+                      <span className={`tabular-nums font-bold ${item.textColor}`}>
                         Hora: {formatBRL(item.hourVal)} · HE 50%: {formatBRL(item.heVal)}
                       </span>
                     </div>
@@ -894,7 +894,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                     min="0"
                     value={overtimeTotalInput}
                     onChange={(e) => setOvertimeTotalInput(e.target.value)}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs font-mono tabular-nums text-white focus:border-[#DFB76C] outline-none"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs tabular-nums text-white focus:border-[#DFB76C] outline-none"
                   />
                 </div>
                 <div>
@@ -905,7 +905,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                     max="31"
                     value={workingDaysInput}
                     onChange={(e) => setWorkingDaysInput(e.target.value)}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs font-mono tabular-nums text-white focus:border-[#DFB76C] outline-none"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs tabular-nums text-white focus:border-[#DFB76C] outline-none"
                   />
                 </div>
                 <div>
@@ -916,7 +916,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                     max="31"
                     value={nonWorkingDaysInput}
                     onChange={(e) => setNonWorkingDaysInput(e.target.value)}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs font-mono tabular-nums text-white focus:border-[#DFB76C] outline-none"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0B1736] border border-slate-700 text-xs tabular-nums text-white focus:border-[#DFB76C] outline-none"
                   />
                 </div>
               </div>
@@ -926,13 +926,13 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                   <span className="text-[11px] text-slate-400 block">
                     Fórmula: (HE ÷ Dias Úteis) × Dias Não Úteis
                   </span>
-                  <span className="text-xs font-mono tabular-nums text-slate-300 mt-0.5 block">
+                  <span className="text-xs tabular-nums text-slate-300 mt-0.5 block">
                     {formatBRL(heTotalNum)} ÷ {workingDaysNum} × {nonWorkingDaysNum}
                   </span>
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] text-slate-400 block">DSR Devido</span>
-                  <strong className="text-xl font-black font-mono tabular-nums text-emerald-400">
+                  <strong className="text-xl font-black tabular-nums text-emerald-400">
                     {formatBRL(computedDsr)}
                   </strong>
                 </div>
@@ -1052,21 +1052,21 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                     <tbody className="divide-y divide-slate-800 text-slate-200">
                       <tr>
                         <td className="p-3 font-bold text-white break-words">Jornada Diária Máxima</td>
-                        <td className="p-3 font-mono tabular-nums text-slate-400 break-words">8 horas (ou 7h20 em 6 dias)</td>
-                        <td className="p-3 font-mono tabular-nums text-[#DFB76C] break-words">Até 8h24 (+24 min/dia em 5 dias)</td>
-                        <td className="p-3 font-mono tabular-nums text-emerald-400 font-semibold break-words">8 horas (5 dias/semana)</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">8 horas (ou 7h20 em 6 dias)</td>
+                        <td className="p-3 tabular-nums text-[#DFB76C] break-words">Até 8h24 (+24 min/dia em 5 dias)</td>
+                        <td className="p-3 tabular-nums text-emerald-400 font-semibold break-words">8 horas (5 dias/semana)</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-bold text-white break-words">Limite Semanal</td>
-                        <td className="p-3 font-mono tabular-nums text-slate-400 break-words">44 horas</td>
-                        <td className="p-3 font-mono tabular-nums text-[#DFB76C] break-words">42 horas (exige CCT ou ACT)</td>
-                        <td className="p-3 font-mono tabular-nums text-emerald-400 font-semibold break-words">40 horas (direto s/ CCT/ACT)</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">44 horas</td>
+                        <td className="p-3 tabular-nums text-[#DFB76C] break-words">42 horas (exige CCT ou ACT)</td>
+                        <td className="p-3 tabular-nums text-emerald-400 font-semibold break-words">40 horas (direto s/ CCT/ACT)</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-bold text-white break-words">Referência Mensal / Divisor</td>
-                        <td className="p-3 font-mono tabular-nums text-slate-400 break-words">220 horas</td>
-                        <td className="p-3 font-mono tabular-nums text-[#DFB76C] break-words">210 horas</td>
-                        <td className="p-3 font-mono tabular-nums text-emerald-400 font-semibold break-words">200 horas (Súmula 431/TST)</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">220 horas</td>
+                        <td className="p-3 tabular-nums text-[#DFB76C] break-words">210 horas</td>
+                        <td className="p-3 tabular-nums text-emerald-400 font-semibold break-words">200 horas (Súmula 431/TST)</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-bold text-white break-words">Repouso Semanal (DSR)</td>
@@ -1088,9 +1088,9 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                       </tr>
                       <tr>
                         <td className="p-3 font-bold text-white break-words">Tolerância de Ponto</td>
-                        <td className="p-3 font-mono tabular-nums text-slate-400 break-words">10 min diários (Art. 58, § 1º CLT)</td>
-                        <td className="p-3 font-mono tabular-nums text-slate-200 break-words">10 min diários mantidos</td>
-                        <td className="p-3 font-mono tabular-nums text-slate-200 break-words">10 min diários (REP-C / REP-A / REP-P)</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">10 min diários (Art. 58, § 1º CLT)</td>
+                        <td className="p-3 tabular-nums text-slate-200 break-words">10 min diários mantidos</td>
+                        <td className="p-3 tabular-nums text-slate-200 break-words">10 min diários (REP-C / REP-A / REP-P)</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1155,22 +1155,22 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                       <tr>
                         <td className="p-3 font-semibold text-white break-words">Mulheres (todas as atividades)</td>
                         <td className="p-3 break-words">Não podem trabalhar 2 domingos seguidos (escala 1x1)</td>
-                        <td className="p-3 font-mono text-slate-400 break-words">Art. 386 da CLT</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">Art. 386 da CLT</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-white break-words">Homens (comércio)</td>
                         <td className="p-3 break-words">Não podem trabalhar 3 domingos seguidos</td>
-                        <td className="p-3 font-mono text-slate-400 break-words">Lei 10.101/2000, art. 6º</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">Lei 10.101/2000, art. 6º</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-white break-words">Homens (telemarketing e radialistas)</td>
                         <td className="p-3 break-words">Ao menos 1 domingo de repouso por mês</td>
-                        <td className="p-3 font-mono text-slate-400 break-words">NR 17, Anexo II / Lei 6.615/78</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">NR 17, Anexo II / Lei 6.615/78</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-white break-words">Homens (demais atividades)</td>
                         <td className="p-3 break-words">Não podem trabalhar 7 domingos seguidos</td>
-                        <td className="p-3 font-mono text-slate-400 break-words">Portaria 671/2021, art. 58</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">Portaria 671/2021, art. 58</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1333,18 +1333,18 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                     <tbody className="divide-y divide-slate-800 text-slate-200">
                       <tr>
                         <td className="p-3 font-semibold text-white break-words">Acordo individual tácito ou escrito</td>
-                        <td className="p-3 font-mono text-amber-400 font-bold break-words">Mesmo mês</td>
-                        <td className="p-3 font-mono text-slate-400 break-words">Art. 59, § 6º</td>
+                        <td className="p-3 tabular-nums text-amber-400 font-bold break-words">Mesmo mês</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">Art. 59, § 6º</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-white break-words">Acordo individual escrito</td>
-                        <td className="p-3 font-mono text-[#DFB76C] font-bold break-words">Até 6 meses</td>
-                        <td className="p-3 font-mono text-slate-400 break-words">Art. 59, § 5º</td>
+                        <td className="p-3 tabular-nums text-[#DFB76C] font-bold break-words">Até 6 meses</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">Art. 59, § 5º</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-white break-words">Acordo ou Convenção Coletiva</td>
-                        <td className="p-3 font-mono text-emerald-400 font-bold break-words">Até 12 meses</td>
-                        <td className="p-3 font-mono text-slate-400 break-words">Art. 59, § 2º</td>
+                        <td className="p-3 tabular-nums text-emerald-400 font-bold break-words">Até 12 meses</td>
+                        <td className="p-3 tabular-nums text-slate-400 break-words">Art. 59, § 2º</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1368,7 +1368,7 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                     { code: '9951', desc: 'Horas debitadas do banco de horas' },
                   ].map((r) => (
                     <div key={r.code} className="p-3 rounded-xl bg-[#070e1e] border border-slate-800">
-                      <span className="font-mono font-bold text-[#DFB76C] block">Código {r.code}</span>
+                      <span className="tabular-nums font-bold text-[#DFB76C] block">Código {r.code}</span>
                       <span className="text-[11px] text-slate-300">{r.desc}</span>
                     </div>
                   ))}
@@ -1596,10 +1596,10 @@ export const Escala5x2AdminPanel: React.FC<Escala5x2AdminPanelProps> = ({
                               onChange={(e) =>
                                 updateCollaboratorRecord(profile.id, { transitionDate: e.target.value })
                               }
-                              className="w-full max-w-full px-2 py-1 rounded-lg bg-[#070e1e] border border-slate-700 text-xs font-mono tabular-nums text-slate-100 outline-none focus:border-[#DFB76C]"
+                              className="w-full max-w-full px-2 py-1 rounded-lg bg-[#070e1e] border border-slate-700 text-xs tabular-nums text-slate-100 outline-none focus:border-[#DFB76C]"
                             />
                             <span
-                              className={`block text-[10px] font-mono tabular-nums mt-0.5 ${
+                              className={`block text-[10px] tabular-nums mt-0.5 ${
                                 isAllChecked
                                   ? 'text-emerald-400'
                                   : days <= 25

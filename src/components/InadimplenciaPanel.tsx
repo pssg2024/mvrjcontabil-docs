@@ -16,7 +16,7 @@ import {
   Plus,
   Search,
   ShieldAlert,
-  Sparkles,
+  Info,
   Trash2,
   UserCheck,
   X,
@@ -559,18 +559,18 @@ export const InadimplenciaPanel: React.FC<InadimplenciaPanelProps> = ({
   return (
     <div className="space-y-5">
       {/* Header Ações */}
-      <div className="bg-gradient-to-r from-[#0B1736] via-[#132450] to-[#1B357B] rounded-2xl p-5 border border-blue-900/40 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-[#091124] rounded-xl p-5 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <div className="p-3 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300 shrink-0">
-            <BadgeDollarSign className="w-6 h-6 text-[#DFB76C]" />
+          <div className="p-2.5 rounded-xl bg-[#0B1736] border border-slate-700 shrink-0">
+            <BadgeDollarSign className="w-5 h-5 text-[#DFB76C]" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
+              <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                 Controle de Inadimplência &amp; Cobrança
               </h2>
-              <span className="px-2 py-0.5 rounded-full bg-[#DFB76C]/20 border border-[#DFB76C]/40 text-[#DFB76C] text-[10px] font-bold uppercase tracking-wider">
-                Classificação Automática
+              <span className="text-xs font-semibold text-[#DFB76C]">
+                · Classificação Automática
               </span>
             </div>
             <p className="text-xs sm:text-sm text-blue-100/75 mt-1">
@@ -627,11 +627,11 @@ export const InadimplenciaPanel: React.FC<InadimplenciaPanelProps> = ({
           <div className="flex items-start gap-3">
             <div className="p-2 rounded-xl bg-black/25 shrink-0 mt-0.5">
               {feedbackBanner.type === 'alert' ? (
-                <BellRing className="w-5 h-5 text-rose-400 animate-pulse" />
+                <BellRing className="w-5 h-5 text-rose-400" />
               ) : feedbackBanner.type === 'success' ? (
                 <CheckCircle2 className="w-5 h-5 text-emerald-400" />
               ) : (
-                <Sparkles className="w-5 h-5 text-sky-400" />
+                <Info className="w-5 h-5 text-sky-400" />
               )}
             </div>
             <div>
@@ -1332,7 +1332,7 @@ export const InadimplenciaPanel: React.FC<InadimplenciaPanelProps> = ({
               <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#DFB76C]" />
+                    <ShieldAlert className="w-4 h-4 text-[#DFB76C]" />
                     <span className="text-xs font-bold text-white">
                       Classificação Automática do Sistema:
                     </span>

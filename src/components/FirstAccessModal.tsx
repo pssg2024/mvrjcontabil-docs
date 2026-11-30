@@ -13,7 +13,6 @@ import {
   User, 
   Calendar,
   LogOut,
-  Sparkles,
   ScrollText,
   Check
 } from 'lucide-react';
@@ -339,7 +338,7 @@ export const FirstAccessModal: React.FC<FirstAccessModalProps> = ({
                     </div>
                   </div>
                   <p className="text-[11px] text-slate-500 mt-2">
-                    💡 Você pode usar letras, números e caracteres especiais como preferir (ex: minhalinha123, senha#2026).
+                    Dica: você pode usar letras, números e caracteres especiais como preferir (ex: minhalinha123, senha#2026).
                   </p>
                 </div>
               </div>

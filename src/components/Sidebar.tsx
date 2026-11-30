@@ -419,7 +419,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     </div>
                     <div className="flex items-center gap-1.5">
                       {pendingUsersCount > 0 && (
-                        <span className="text-[10px] font-mono tabular-nums font-bold text-[#DFB76C]">
+                        <span className="text-[10px] tabular-nums font-bold text-[#DFB76C]">
                           {pendingUsersCount}
                         </span>
                       )}
@@ -455,7 +455,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           <span className="truncate">Usuários & Acessos</span>
                         </div>
                         {pendingUsersCount > 0 && (
-                          <span className="text-[10px] font-mono tabular-nums font-bold text-[#DFB76C]">
+                          <span className="text-[10px] tabular-nums font-bold text-[#DFB76C]">
                             {pendingUsersCount}
                           </span>
                         )}
@@ -498,7 +498,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           <span className="truncate">Inadimplência</span>
                         </div>
                         {inadimplenciaCount > 0 && (
-                          <span className="text-[10px] font-mono tabular-nums font-bold text-rose-300">
+                          <span className="text-[10px] tabular-nums font-bold text-rose-300">
                             {inadimplenciaCount}
                           </span>
                         )}
@@ -637,7 +637,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   {!isCollapsed && <span className="truncate">Lixeira (Backup)</span>}
                 </div>
                 {!isCollapsed && trashCount > 0 && (
-                  <span className="text-[10px] font-mono tabular-nums font-bold text-rose-300">
+                  <span className="text-[10px] tabular-nums font-bold text-rose-300">
                     {trashCount}
                   </span>
                 )}

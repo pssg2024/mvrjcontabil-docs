@@ -67,13 +67,6 @@ import {
   fetchProfilesFromApi
 } from './lib/storage-service';
 import { fetchInadimplenciaData, subscribeInadimplenciaSync } from './lib/inadimplencia-service';
-import {
-  getEscalaAlertSettings,
-  getUpcomingCriticalMilestones,
-  loadCollaboratorTransitions,
-  getPendingCriticalCollaborators,
-  formatCountdownLabel,
-} from './lib/escala5x2-service';
 import { getAuthHeaders, getStoredSessionToken, issueServerSessionToken, saveSessionCredentials } from './lib/auth-session';
 import { getSupabase } from './lib/supabase';
 
@@ -255,50 +248,6 @@ export default function App() {
       })
       .catch(() => {});
   }, []);
-
-  // Lembrete automático via toast sobre datas críticas de transição para escala 5x2 (EC 141)
-  useEffect(() => {
-    if (!currentUser) return;
-    const isAuthorized =
-      currentUser.status === 'active' || currentUser.status === 'approved';
-    const isAdminOrDp =
-      currentUser.role === 'admin' ||
-      (currentUser.role as string) === 'ADMIN' ||
-      currentUser.sector === 'Diretoria' ||
-      currentUser.sector === 'Departamento Pessoal';
-
-    if (!isAuthorized || !isAdminOrDp) return;
-
-    try {
-      if (sessionStorage.getItem('mvrj_escala5x2_toast_sent') === '1') return;
-      const settings = getEscalaAlertSettings();
-      if (!settings.autoToastEnabled) return;
-
-      const upcoming = getUpcomingCriticalMilestones(settings.alertThresholdDays);
-      if (upcoming.length === 0) return;
-
-      const transitions = loadCollaboratorTransitions(profiles);
-      const pendingCollabs = getPendingCriticalCollaborators(profiles, transitions, settings.alertThresholdDays);
-      const nearest = upcoming[0];
-
-      const timer = setTimeout(() => {
-        const collabPart =
-          pendingCollabs.length > 0
-            ? ` ${pendingCollabs.length} colaborador(es) com aditivo/S-2206 pendente.`
-            : '';
-        showToast(
-          `Transição 5x2 (EC 141): ${nearest.dateLabel} (${formatCountdownLabel(nearest.daysRemaining)}) — ${nearest.shortTitle}.${collabPart}`,
-          nearest.daysRemaining <= 7 ? 'warning' : 'info',
-          { title: 'Lembrete Crítico · Escala 5x2', duration: 7500 }
-        );
-        try {
-          sessionStorage.setItem('mvrj_escala5x2_toast_sent', '1');
-        } catch {}
-      }, 1200);
-
-      return () => clearTimeout(timer);
-    } catch {}
-  }, [currentUser, profiles]);
 
   useEffect(() => {
     if (!currentUser || (currentUser.role !== 'admin' && currentUser.sector !== 'Diretoria')) return;
@@ -1771,7 +1720,7 @@ export default function App() {
             </header>
 
             {/* Conteúdo Principal (FileManager ou AdminPanel) */}
-            <main className="flex-1 w-full max-w-none p-4 sm:p-6 lg:p-7 min-w-0 flex flex-col gap-6">
+            <main className="flex-1 w-full max-w-none p-4 sm:p-5 lg:p-6 min-w-0 flex flex-col gap-5">
               {activeView === 'drive' ? (
                 <FileManager
                   currentUser={currentUser}
@@ -1796,6 +1745,8 @@ export default function App() {
                   onOpenSpedImporter={() => setIsSpedImporterOpen(true)}
                   onOpenInvoiceEmission={() => setIsInvoiceEmissionOpen(true)}
                   onOpenSefazModule={() => setIsSefazModuleOpen(true)}
+                  onOpenSalaryCalculator={() => setIsSalaryCalculatorOpen(true)}
+                  onOpenEscalaModal={() => setIsEscalaModalOpen(true)}
                   onOpenRecycleBin={() => setIsRecycleBinOpen(true)}
                   trashCount={trashCount}
                   onCreateFolder={handleCreateFolder}
@@ -2131,7 +2082,7 @@ export default function App() {
         onClose={() => setIsPortalsDrawerOpen(false)}
       />
 
-      {/* Assistente Virtual Contábil com Inteligência Artificial */}
+      {/* Assistente Contábil MVRJ */}
       {currentUser && <MvrjAssistantWidget />}
 
     </div>

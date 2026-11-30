@@ -8,7 +8,6 @@ import {
   Check, 
   Eye, 
   AlertCircle, 
-  Sparkles, 
   Layers, 
   CheckCircle2, 
   Image as ImageIcon,
@@ -343,7 +342,7 @@ export const BackgroundCustomizer: React.FC<BackgroundCustomizerProps> = ({
                     : 'border-transparent text-gray-500 hover:text-gray-800'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Layers className="w-3.5 h-3.5" />
                 <span>Presets Corporativos</span>
               </button>
 
@@ -551,7 +550,7 @@ export const BackgroundCustomizer: React.FC<BackgroundCustomizerProps> = ({
                 <label htmlFor="bg-opacity-slider" className="font-bold text-gray-700">
                   Opacidade da Imagem
                 </label>
-                <span className="font-mono font-bold text-[#1B357B] bg-[#1B357B]/10 border border-[#1B357B]/20 px-2.5 py-0.5 rounded-lg text-xs">
+                <span className="tabular-nums font-bold text-[#1B357B] bg-[#1B357B]/10 border border-[#1B357B]/20 px-2.5 py-0.5 rounded-lg text-xs">
                   {formData.opacity}%
                 </span>
               </div>
@@ -576,7 +575,7 @@ export const BackgroundCustomizer: React.FC<BackgroundCustomizerProps> = ({
                 <label htmlFor="bg-blur-slider" className="font-bold text-gray-700">
                   Desfoque Artístico (Blur)
                 </label>
-                <span className="font-mono font-bold text-[#1B357B] bg-[#1B357B]/10 border border-[#1B357B]/20 px-2.5 py-0.5 rounded-lg text-xs">
+                <span className="tabular-nums font-bold text-[#1B357B] bg-[#1B357B]/10 border border-[#1B357B]/20 px-2.5 py-0.5 rounded-lg text-xs">
                   {formData.blur} px
                 </span>
               </div>
@@ -622,7 +621,7 @@ export const BackgroundCustomizer: React.FC<BackgroundCustomizerProps> = ({
                   <label htmlFor="bg-overlay-slider" className="font-bold text-gray-700">
                     Filtro de Contraste
                   </label>
-                  <span className="font-mono font-bold text-slate-700">{formData.overlayOpacity}%</span>
+                  <span className="tabular-nums font-bold text-slate-700">{formData.overlayOpacity}%</span>
                 </div>
                 <input
                   id="bg-overlay-slider"
@@ -688,7 +687,7 @@ export const BackgroundCustomizer: React.FC<BackgroundCustomizerProps> = ({
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                 </div>
-                <div className="bg-white rounded text-[9px] text-gray-600 font-mono px-2 py-0.5 flex-1 truncate text-center">
+                <div className="bg-white rounded text-[9px] text-gray-600 px-2 py-0.5 flex-1 truncate text-center">
                   mvrjcontabil.com.br/ged/drive
                 </div>
               </div>
@@ -749,11 +748,11 @@ export const BackgroundCustomizer: React.FC<BackgroundCustomizerProps> = ({
                   {/* Miniature Content Grid */}
                   <div className="grid grid-cols-2 gap-2">
                     <div className="bg-white/90 backdrop-blur-xs border border-gray-200 rounded-lg p-2 shadow-2xs">
-                      <span className="text-[9px] font-bold text-gray-800 block">📁 Departamento Fiscal</span>
+                      <span className="text-[9px] font-bold text-gray-800 block">Departamento Fiscal</span>
                       <span className="text-[8px] text-gray-500">14 documentos</span>
                     </div>
                     <div className="bg-white/90 backdrop-blur-xs border border-gray-200 rounded-lg p-2 shadow-2xs">
-                      <span className="text-[9px] font-bold text-gray-800 block">📁 Contábil & Balanços</span>
+                      <span className="text-[9px] font-bold text-gray-800 block">Contábil & Balanços</span>
                       <span className="text-[8px] text-gray-500">28 documentos</span>
                     </div>
                   </div>

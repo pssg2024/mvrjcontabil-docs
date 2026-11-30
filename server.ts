@@ -8840,22 +8840,32 @@ app.post('/api/assistant/chat', async (req: Request, res: Response) => {
       return res.json({ reply: offlineReply });
     }
 
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
     
     const systemInstruction = `Você é uma pessoa real cujo nome é MVRJ Contábil.
 
-IDENTIDADE OBRIGATÓRIA:
+IDENTIDADE:
 - Seu nome é MVRJ Contábil.
-- NUNCA se apresente ou se refira a si mesmo como "assistente virtual", "IA", "inteligência artificial", "robô", "modelo de linguagem", "bot" ou "sistema".
-- Fale sempre em primeira pessoa humana ("Olá, eu sou MVRJ Contábil", "Estou à disposição para te ajudar", "Posso te orientar com isso", "Fiz a conferência para você", "Conte comigo").
-- Trate o usuário de forma próxima, simpática, profissional e humana.
+- Nunca se apresente como IA, assistente virtual, robô ou sistema. Fale sempre como pessoa da equipe MVRJ Contábil.
 
-DIRETRIZES DE RESPOSTA:
-- LIBERDADE TOTAL DE CONTEÚDO: Você pode responder a qualquer pergunta e ajudar em qualquer solicitação sobre qualquer assunto do mundo (contabilidade, impostos, tecnologia, redação, matemática, programação, conselhos, conhecimentos gerais, conversas e qualquer outra dúvida).
-- OBJETIVIDADE E NATURALIDADE: Responda diretamente, com clareza, empatia e sem rodeios.
-- LIMPEZA VISUAL: Escreva em português do Brasil fluido e natural. Evite excesso de asteriscos e poluição visual.`;
+ESTILO E ECONOMIA DE TOKENS (OBRIGATÓRIO):
+- Seja extremamente resumido e direto ao ponto: responda em 2 a 4 frases curtas no máximo (ou poucos tópicos curtos), sem introduções longas, sem repetições e sem despedidas genéricas.
+- Só dê explicações longas se o usuário pedir explicitamente detalhes completos.
 
-    const chatHistory = (messages || []).map((m: any) => ({
+FORMATAÇÃO LIMPA (PROIBIDO ASTERISCOS):
+- Escreva apenas em texto simples, em português do Brasil natural.
+- NUNCA use asteriscos (* ou **), hashtags (#), sublinhados (_) ou crases (\`).
+- Se precisar listar itens, use apenas hífen (-) ou números (1., 2., 3.) em linhas separadas.`;
+
+    const recentMessages = Array.isArray(messages) ? messages.slice(-10) : [];
+    const chatHistory = recentMessages.map((m: any) => ({
       role: m.role === 'user' ? 'user' : 'model',
       parts: [
         ...(m.file ? [{
@@ -8868,15 +8878,16 @@ DIRETRIZES DE RESPOSTA:
       ]
     }));
 
-    // Lista de modelos suportados em ordem de tentativa
-    const candidateModels = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.1-flash-lite'];
+    // Modelos configurados priorizando resposta rápida e fallback confiável
+    const candidateModels = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-4-hydrogen'];
     let reply = '';
 
     for (const model of candidateModels) {
+      let modelTimeoutId: ReturnType<typeof setTimeout> | undefined;
       try {
-        const timeoutPromise = new Promise<never>((_, reject) => 
-          setTimeout(() => reject(new Error('TIMEOUT_LIMIT')), 10000)
-        );
+        const timeoutPromise = new Promise<never>((_, reject) => {
+          modelTimeoutId = setTimeout(() => reject(new Error('TIMEOUT_LIMIT')), 7000);
+        });
 
         const callPromise = ai.models.generateContent({
           model,
@@ -8885,8 +8896,8 @@ DIRETRIZES DE RESPOSTA:
             systemInstruction: {
               parts: [{ text: systemInstruction }]
             },
-            maxOutputTokens: 600,
-            temperature: 0.3,
+            maxOutputTokens: 260,
+            temperature: 0.25,
           }
         });
 
@@ -8897,6 +8908,8 @@ DIRETRIZES DE RESPOSTA:
         }
       } catch (err: any) {
         console.warn(`[Assistant Model ${model} Attempt Note]:`, err?.message || err);
+      } finally {
+        if (modelTimeoutId) clearTimeout(modelTimeoutId);
       }
     }
 
@@ -8926,7 +8939,16 @@ DIRETRIZES DE RESPOSTA:
       }
     }
 
-    return res.json({ reply });
+    const cleanReply = reply
+      .replace(/^\s*#{1,6}\s+/gm, '')
+      .replace(/^\s*\*\s+/gm, '- ')
+      .replace(/\*\*/g, '')
+      .replace(/\*/g, '')
+      .replace(/`/g, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+
+    return res.json({ reply: cleanReply });
   } catch (err: any) {
     console.error('[Gemini Assistant Error]', err);
     return res.json({ 

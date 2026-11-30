@@ -147,10 +147,10 @@ export const FiscalNewsBanner: React.FC<FiscalNewsBannerProps> = ({
 
   if (isLoading && news.length === 0) {
     return (
-      <div className={`w-full flex items-center justify-between text-xs text-blue-200/70 py-1.5 ${className}`}>
-        <div className="flex items-center space-x-2">
-          <span className="w-2 h-2 rounded-full bg-[#DFB76C] animate-ping"></span>
-          <span className="text-[11px] font-medium tracking-wide">Sincronizando plantão fiscal em tempo real...</span>
+      <div className={`w-full flex items-center justify-between text-xs text-slate-400 py-1 ${className}`}>
+        <div className="flex items-center gap-2">
+          <Radio className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
+          <span className="text-[11px] font-medium">Sincronizando plantão fiscal...</span>
         </div>
       </div>
     );
@@ -166,14 +166,13 @@ export const FiscalNewsBanner: React.FC<FiscalNewsBannerProps> = ({
     new Set(news.map(n => formatOrganName(n.orgao)))
   ).slice(0, 6);
 
-  // Renderização 1: Seção com Chips em Rolagem Horizontal (Item 4 para Mobile)
+  // Renderização 1: Seção com Filtros Horizontais para Mobile
   const renderChipsSection = () => (
     <section className="space-y-2.5 w-full">
-      {/* Título pequeno da seção */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-          <Radio className="w-3.5 h-3.5 text-[#DFB76C] animate-pulse" />
-          <span>PLANTÃO FISCAL</span>
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <Radio className="w-3.5 h-3.5 text-[#DFB76C]" />
+          <span>Plantão Fiscal</span>
         </div>
 
         {news.length > 1 && (
@@ -262,7 +261,7 @@ export const FiscalNewsBanner: React.FC<FiscalNewsBannerProps> = ({
     </section>
   );
 
-  // Renderização 2: Ticker Tradicional para Desktop
+  // Renderização 2: Ticker Limpo para Desktop
   const renderTicker = () => (
     <div 
       className={`w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-white select-none ${className}`}
@@ -271,23 +270,20 @@ export const FiscalNewsBanner: React.FC<FiscalNewsBannerProps> = ({
       role="region"
       aria-label="Plantão de Legislação e Notícias Fiscais"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold tracking-wider font-sans shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-            <span>PLANTÃO FISCAL</span>
-          </div>
-
-          <div className="px-2 py-0.5 rounded-md bg-white/10 text-blue-100 border border-white/15 text-[10px] font-semibold tracking-wide font-sans shrink-0 truncate max-w-[130px] sm:max-w-[180px]">
-            {formattedOrgan}
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
+        <div className="flex items-center gap-1.5 text-[11px] shrink-0 whitespace-nowrap">
+          <span className="font-semibold uppercase tracking-wider text-[#DFB76C]">Plantão Fiscal</span>
+          <span className="text-slate-600" aria-hidden="true">·</span>
+          <span className="font-medium text-slate-300 truncate max-w-[140px] sm:max-w-[170px]">{formattedOrgan}</span>
         </div>
+
+        <span className="hidden sm:inline text-slate-700 shrink-0" aria-hidden="true">|</span>
 
         <a
           href={currentItem.linkOficial}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-medium text-slate-100 hover:text-amber-300 transition-colors line-clamp-2 sm:truncate min-w-0 flex-1 cursor-pointer font-sans leading-snug"
+          className="text-xs font-medium text-slate-200 hover:text-[#DFB76C] transition-colors line-clamp-2 sm:truncate min-w-0 flex-1 cursor-pointer leading-snug"
           title={currentItem.titulo}
         >
           <span>{currentItem.titulo}</span>
@@ -300,32 +296,32 @@ export const FiscalNewsBanner: React.FC<FiscalNewsBannerProps> = ({
             href={currentItem.linkOficial}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-blue-200 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all cursor-pointer font-sans shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-200 hover:text-white bg-[#0B1736] hover:bg-slate-800 border border-slate-800 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
             title="Acessar página oficial da notícia"
           >
             <span>Fonte Oficial</span>
-            <FileText className="w-3 h-3 text-amber-300" />
+            <FileText className="w-3 h-3 text-[#DFB76C]" />
           </a>
         )}
 
         {news.length > 1 && (
-          <div className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5 text-xs font-sans shrink-0">
+          <div className="inline-flex items-center rounded-lg border border-slate-800 bg-[#0B1736] p-0.5 text-xs shrink-0">
             <button
               type="button"
               onClick={handlePrev}
-              className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
               title="Notícia anterior"
               aria-label="Anterior"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <span className="px-2 text-[11px] font-semibold text-slate-200 select-none whitespace-nowrap">
+            <span className="px-1.5 text-[11px] tabular-nums font-semibold text-slate-300 select-none whitespace-nowrap">
               {currentIndex + 1}/{news.length}
             </span>
             <button
               type="button"
               onClick={handleNext}
-              className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
               title="Próxima notícia"
               aria-label="Próxima"
             >

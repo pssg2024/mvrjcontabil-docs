@@ -9,7 +9,6 @@ import {
   Palette, 
   Upload, 
   Image as ImageIcon, 
-  Sparkles, 
   RotateCcw, 
   Save, 
   Check, 
@@ -104,14 +103,8 @@ const GRADIENT_PRESETS: Array<{
 // Header background image presets
 const HEADER_IMAGE_PRESETS = [
   {
-    id: 'header-accounting-office-gif',
-    name: 'Escritório Contábil Animado',
-    url: '/images/accounting_office.gif',
-    thumb: '/images/accounting_office.gif',
-  },
-  {
     id: 'header-accounting-office-static',
-    name: 'Escritório Contábil Estático',
+    name: 'Escritório Contábil Corporativo',
     url: '/images/accounting_office.jpg',
     thumb: '/images/accounting_office.jpg',
   },
@@ -340,15 +333,15 @@ export const AuthHeaderCustomizer: React.FC<AuthHeaderCustomizerProps> = ({
       <div className="bg-gradient-to-r from-slate-900 via-[#101F42] to-[#1B357B] text-white rounded-3xl p-5 sm:p-6 border border-slate-800 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center space-x-3.5 min-w-0">
           <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#DFB76C] border border-white/15 flex items-center justify-center shrink-0 shadow-inner">
-            <Sparkles className="w-6 h-6 text-[#DFB76C]" />
+            <Palette className="w-6 h-6 text-[#DFB76C]" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h3 className="text-base sm:text-lg font-black text-white tracking-tight leading-tight truncate">
                 Identidade Visual & Login
               </h3>
-              <span className="bg-[#C59B4B]/25 text-[#E5C378] border border-[#C59B4B]/40 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0">
-                Oficial MVRJ
+              <span className="text-xs font-semibold text-[#DFB76C] shrink-0">
+                · Oficial MVRJ
               </span>
             </div>
             <p className="text-xs text-slate-300 font-medium truncate mt-0.5">
@@ -1268,7 +1261,7 @@ export const AuthHeaderCustomizer: React.FC<AuthHeaderCustomizerProps> = ({
               <div className="bg-[#091124] border border-blue-900/50 rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#DFB76C]" />
+                    <Layers className="w-4 h-4 text-[#DFB76C]" />
                     <span>Configurações Rápidas de Camadas</span>
                   </span>
                   <span className="text-[10px] font-bold text-[#DFB76C] uppercase tracking-wider">
@@ -1298,7 +1291,7 @@ export const AuthHeaderCustomizer: React.FC<AuthHeaderCustomizerProps> = ({
                     }}
                     className="px-4 py-2.5 bg-[#DFB76C] hover:brightness-105 text-slate-950 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <Eye className="w-3.5 h-3.5" />
                     <span>Modo Emblema Limpo</span>
                   </button>
                   <button

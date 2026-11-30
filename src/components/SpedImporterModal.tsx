@@ -15,7 +15,6 @@ import {
   FolderTree, 
   FileCode2, 
   Check, 
-  Sparkles,
   Eye,
   Download,
   FolderOpen
@@ -540,8 +539,8 @@ export const SpedImporterModal: React.FC<SpedImporterModalProps> = ({
 
                 {!selectedFile && (
                   <div className="flex items-center gap-2 text-[11px] text-slate-500 pt-1">
-                    <span className="px-2 py-0.5 rounded bg-slate-800/80 font-mono font-semibold">.txt</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-800/80 font-mono font-semibold">.sped</span>
+                    <span className="px-2 py-0.5 rounded bg-slate-800/80 font-semibold">.txt</span>
+                    <span className="px-2 py-0.5 rounded bg-slate-800/80 font-semibold">.sped</span>
                     <span>• Sem limite rígido de tamanho</span>
                   </div>
                 )}
@@ -552,7 +551,7 @@ export const SpedImporterModal: React.FC<SpedImporterModalProps> = ({
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#DFB76C]" />
+                      <FileCode2 className="w-3.5 h-3.5 text-[#DFB76C]" />
                       Dados Identificados no Cabeçalho (|0000|)
                     </span>
                     {parsedSped.isSped ? (
@@ -583,7 +582,7 @@ export const SpedImporterModal: React.FC<SpedImporterModalProps> = ({
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#DFB76C]" /> CNPJ
                       </div>
-                      <div className="text-xs font-mono font-bold text-slate-200">
+                      <div className="text-xs tabular-nums font-bold text-slate-200">
                         {parsedSped.formattedCnpj || parsedSped.cnpj || 'Não identificado'}
                       </div>
                     </div>
@@ -632,11 +631,11 @@ export const SpedImporterModal: React.FC<SpedImporterModalProps> = ({
                     >
                       {fiscalFolders.map(folder => (
                         <option key={folder.id} value={folder.id}>
-                          📁 {folder.name} ({folder.sector})
+                          {folder.name} ({folder.sector})
                         </option>
                       ))}
                       {fiscalFolders.length === 0 && (
-                        <option value="">📁 Pasta Fiscal Padrão (Criar/Utilizar)</option>
+                        <option value="">Pasta Fiscal Padrão (Criar/Utilizar)</option>
                       )}
                     </select>
                   </div>
@@ -651,7 +650,7 @@ export const SpedImporterModal: React.FC<SpedImporterModalProps> = ({
                       <Loader2 className="w-4 h-4 animate-spin text-[#DFB76C]" />
                       Salvando no Cloudflare R2 e Supabase...
                     </span>
-                    <span className="text-[#DFB76C] font-mono">{uploadProgress}%</span>
+                    <span className="text-[#DFB76C] tabular-nums">{uploadProgress}%</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
                     <div 

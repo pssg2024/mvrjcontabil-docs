@@ -36,6 +36,17 @@ interface ChatMessage {
   };
 }
 
+function cleanAssistantText(text: string): string {
+  return String(text || '')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/^\s*\*\s+/gm, '- ')
+    .replace(/\*\*/g, '')
+    .replace(/\*/g, '')
+    .replace(/`/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 export function MvrjAssistantWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -52,6 +63,19 @@ export function MvrjAssistantWidget() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const activeControllerRef = useRef<AbortController | null>(null);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (activeControllerRef.current) {
+        activeControllerRef.current.abort(new DOMException('Component unmounted', 'AbortError'));
+        activeControllerRef.current = null;
+      }
+    };
+  }, []);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -142,11 +166,20 @@ export function MvrjAssistantWidget() {
     setAttachedFile(null);
     setIsLoading(true);
 
+    if (activeControllerRef.current) {
+      activeControllerRef.current.abort(new DOMException('Superseded by new request', 'AbortError'));
+    }
+
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 20000);
+    activeControllerRef.current = controller;
+    let didTimeout = false;
+    const timeoutId = setTimeout(() => {
+      didTimeout = true;
+      controller.abort(new DOMException('Request timeout', 'TimeoutError'));
+    }, 25000);
 
     try {
-      const payloadMessages = [...messages, userMsg].map(m => ({
+      const payloadMessages = [...messages, userMsg].slice(-10).map(m => ({
         role: m.role,
         text: m.text,
         file: m.file,
@@ -160,26 +193,44 @@ export function MvrjAssistantWidget() {
       });
 
       clearTimeout(timeoutId);
+      if (activeControllerRef.current === controller) {
+        activeControllerRef.current = null;
+      }
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (res.status === 429 || !res.ok) {
-        // Fallback inteligente automático
-        throw new Error(data.error || 'Rate limit / Error');
+        throw new Error(data.error || `HTTP ${res.status}`);
       }
+
+      if (!isMountedRef.current) return;
 
       const modelMsg: ChatMessage = {
         id: 'msg-model-' + Date.now(),
         role: 'model',
-        text: data.reply || 'Recebido com sucesso.',
+        text: cleanAssistantText(data.reply || 'Recebido com sucesso.'),
       };
 
       setMessages(prev => [...prev, modelMsg]);
     } catch (err: any) {
       clearTimeout(timeoutId);
-      console.error('[Assistant Widget Error]', err);
+      if (activeControllerRef.current === controller) {
+        activeControllerRef.current = null;
+      }
 
-      // Fallback inteligente no cliente caso o servidor no Render esteja iniciando ou sem internet
+      if (!isMountedRef.current) return;
+
+      const isAbortOrTimeout =
+        didTimeout ||
+        err?.name === 'AbortError' ||
+        err?.name === 'TimeoutError' ||
+        String(err?.message || '').toLowerCase().includes('abort');
+
+      if (!isAbortOrTimeout) {
+        console.warn('[Assistant Widget Notice]', err?.message || err);
+      }
+
+      // Fallback inteligente no cliente caso o servidor esteja ocupado ou demore para responder
       const q = (userText || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       let fallbackText = '';
 
@@ -194,7 +245,7 @@ export function MvrjAssistantWidget() {
       } else if (q.includes('certificado') || q.includes('pfx') || q.includes('a1')) {
         fallbackText = 'O certificado digital A1 (.pfx) é indispensável para assinar documentos fiscais e acessar o e-CAC da Receita Federal.';
       } else {
-        fallbackText = 'Olá! Sou MVRJ Contábil. Para ativar todas as respostas completas no Render, certifique-se de implantar como "Web Service" e adicionar a variável GEMINI_API_KEY no menu "Environment" do Render. Fique à vontade para conversar comigo!';
+        fallbackText = 'Olá! Sou MVRJ Contábil. Recebi sua mensagem, mas a resposta completa demorou um pouco além do esperado no momento. Você pode reenviar sua dúvida ou consultar a pasta correspondente no GED.';
       }
 
       setMessages(prev => [
@@ -206,7 +257,9 @@ export function MvrjAssistantWidget() {
         },
       ]);
     } finally {
-      setIsLoading(false);
+      if (isMountedRef.current) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -232,11 +285,11 @@ export function MvrjAssistantWidget() {
           </div>
 
           {/* Indicador de Status Online no Topo Direito */}
-          <span className="absolute top-0 right-0 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-emerald-500 border-2 border-slate-950 rounded-full shadow-md animate-pulse z-10" />
+          <span className="absolute top-0 right-0 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-emerald-500 border-2 border-slate-950 rounded-full shadow-md z-10" />
 
           {/* Tooltip on hover */}
           <span className="hidden sm:block absolute right-full top-1/2 -translate-y-1/2 mr-3 px-3 py-1.5 bg-slate-900/95 text-white text-xs font-medium rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-white/10">
-            Falar com MVRJ Contábil 💬
+            Falar com MVRJ Contábil
           </span>
         </motion.button>
       </div>
@@ -268,7 +321,7 @@ export function MvrjAssistantWidget() {
                     MVRJ Contábil
                   </h3>
                   <p className="text-xs text-blue-200/90 font-normal">
-                    {isLoading ? 'Consultoria digitando resposta...' : 'Consultoria Contábil & Geral • Online'}
+                    {isLoading ? 'Digitando...' : 'Consultoria Contábil & Geral · Online'}
                   </p>
                 </div>
               </div>
@@ -329,22 +382,24 @@ export function MvrjAssistantWidget() {
                         <span className="truncate">{msg.file.name}</span>
                       </div>
                     )}
-                    <div className="whitespace-pre-wrap break-words">{msg.text}</div>
+                    <div className="whitespace-pre-wrap break-words">{cleanAssistantText(msg.text)}</div>
                   </div>
                 </div>
               ))}
 
-
-
               {isLoading && (
-                <div className="flex justify-start">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <div className="flex items-end gap-2 justify-start">
+                  <div className="w-8 h-8 rounded-full overflow-hidden border border-blue-400/40 shadow-xs shrink-0 self-end mb-1">
+                    <img
+                      src="/images/accounting_consultant.jpg"
+                      alt="Consultora MVRJ"
+                      className="w-full h-full object-cover object-top"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl rounded-bl-none bg-white text-slate-600 text-xs font-medium border border-slate-200/80 shadow-xs">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1B357B]" />
                     <span>Digitando...</span>
-                    <div className="flex gap-1">
-                      <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                      <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                      <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
-                    </div>
                   </div>
                 </div>
               )}

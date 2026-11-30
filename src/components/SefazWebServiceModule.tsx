@@ -30,7 +30,6 @@ import {
   FolderOpen,
   ArrowDownLeft,
   ArrowUpRight,
-  Sparkles,
   HelpCircle,
   FileArchive
 } from 'lucide-react';
@@ -388,12 +387,11 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
                 <h2 className="text-base sm:text-lg font-black text-white tracking-wide">
                   Módulo Web Services SEFAZ (DF-e)
                 </h2>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Ambiente Nacional Online
+                <span className="text-xs font-semibold text-emerald-400">
+                  · Ambiente Nacional Online
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
-                  NF-e • CT-e • NFS-e
+                <span className="text-[11px] font-semibold text-slate-400">
+                  · NF-e · CT-e · NFS-e
                 </span>
               </div>
               <p className="text-xs text-slate-400">
@@ -547,7 +545,7 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
                     >
                       {companies.map(c => (
                         <option key={c.id} value={c.id}>
-                          {c.razao_social} ({formatCnpj(c.cnpj)}) {c.certificate_filename ? '✓ Certificado A1 Ativo' : '⚠ Sem Certificado'}
+                          {c.razao_social} ({formatCnpj(c.cnpj)}) {c.certificate_filename ? '— Certificado A1 Ativo' : '— Sem Certificado'}
                         </option>
                       ))}
                     </select>
@@ -669,7 +667,7 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
                       >
                         {folders.map(f => (
                           <option key={f.id} value={f.id}>
-                            📁 {f.name} ({f.sector})
+                            {f.name} ({f.sector})
                           </option>
                         ))}
                       </select>
@@ -737,7 +735,7 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
 
                     <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
                       <span className="text-slate-400">Protocolo de Comunicação:</span>
-                      <span className="font-mono font-bold text-slate-200">SOAP 1.2 / TLS 1.2</span>
+                      <span className="font-semibold text-slate-200">SOAP 1.2 / TLS 1.2</span>
                     </div>
 
                     <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
@@ -836,7 +834,7 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
                   <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">Pasta Destino</span>
                     <span className="text-xs font-bold text-slate-200 truncate block">
-                      📁 {syncResult.destination_folder_name || 'Fiscal'}
+                      {syncResult.destination_folder_name || 'Fiscal'}
                     </span>
                   </div>
                 </div>
@@ -864,7 +862,7 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
                             <span className="font-bold text-white block">
                               Nº {doc.numero} • {doc.emit_razao_social}
                             </span>
-                            <span className="text-[11px] font-mono text-slate-400 block truncate">
+                            <span className="text-[11px] tabular-nums text-slate-400 block truncate">
                               Chave: {doc.chave_acesso}
                             </span>
                           </div>
@@ -960,8 +958,8 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
                       className="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-600 file:text-white hover:file:bg-teal-500 cursor-pointer bg-slate-950 p-2 rounded-xl border border-slate-700"
                     />
                     {uploadCertFile && (
-                      <span className="text-[11px] font-mono text-emerald-400 mt-1 block">
-                        ✓ Selecionado: {uploadCertFile.name} ({(uploadCertFile.size / 1024).toFixed(1)} KB)
+                      <span className="text-[11px] tabular-nums text-emerald-400 mt-1 block">
+                        Selecionado: {uploadCertFile.name} ({(uploadCertFile.size / 1024).toFixed(1)} KB)
                       </span>
                     )}
                   </div>
@@ -1463,11 +1461,10 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
                   className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-xs bg-slate-950 px-2 py-0.5 rounded text-white border border-slate-800">
+                    <span className="font-bold text-xs bg-slate-950 px-2 py-0.5 rounded text-white border border-slate-800">
                       {srv.uf}
                     </span>
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-400">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-xs font-semibold text-emerald-400">
                       {srv.motivo}
                     </span>
                   </div>
@@ -1479,7 +1476,7 @@ export const SefazWebServiceModule: React.FC<SefazWebServiceModuleProps> = ({
 
                   <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800 text-slate-400">
                     <span>Tempo de resposta:</span>
-                    <span className="font-mono font-bold text-emerald-300">{srv.tempo_resposta_ms} ms</span>
+                    <span className="tabular-nums font-bold text-emerald-300">{srv.tempo_resposta_ms} ms</span>
                   </div>
                 </div>
               ))}

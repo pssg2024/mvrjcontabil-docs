@@ -415,11 +415,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 return (
                   <div key={profile.id} className="bg-white dark:bg-[#091124] rounded-2xl border border-amber-300/80 dark:border-amber-700/50 p-5 relative overflow-hidden">
                     <div className="flex items-start space-x-3.5 mb-4">
-                      <div className="w-12 h-12 rounded-xl overflow-hidden bg-gradient-to-tr from-amber-500 to-orange-500 text-white font-bold text-lg flex items-center justify-center shrink-0 border border-amber-200 dark:border-amber-800">
+                      <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#0B1736] text-[#DFB76C] font-bold text-lg flex items-center justify-center shrink-0 border border-slate-300 dark:border-slate-700">
                         <UserAvatar
                           src={profile.avatar_url}
                           name={profile.full_name}
-                          fallbackClassName="w-full h-full bg-gradient-to-tr from-amber-500 to-orange-500 text-white font-bold text-lg flex items-center justify-center"
+                          fallbackClassName="w-full h-full bg-[#0B1736] text-[#DFB76C] font-bold text-lg flex items-center justify-center"
                         />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -435,7 +435,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             {profile.sector}
                           </span>
                           <span>·</span>
-                          <span className="font-mono tabular-nums">
+                          <span className="tabular-nums">
                             {new Date(profile.created_at).toLocaleDateString('pt-BR')}
                           </span>
                         </div>

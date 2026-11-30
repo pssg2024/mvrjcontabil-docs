@@ -18,8 +18,7 @@ import {
   Eye,
   EyeOff,
   ShieldCheck,
-  ScrollText,
-  Sparkles
+  ScrollText
 } from 'lucide-react';
 import { UserProfile } from '../types';
 import { optimizeAvatarImage, formatBytes } from '../lib/optimization';
@@ -838,7 +837,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-2">
-                  💡 Você pode criar sua senha livremente combinando letras, números e símbolos como preferir.
+                  Você pode criar sua senha livremente combinando letras, números e símbolos como preferir.
                 </p>
               </div>
 

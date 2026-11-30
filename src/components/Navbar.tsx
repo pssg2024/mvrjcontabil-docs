@@ -380,7 +380,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <ShieldCheck className="w-4 h-4 text-slate-400" />
                   <span>Administração</span>
                   {pendingUsersCount > 0 && (
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-slate-900 animate-pulse"></span>
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-slate-900"></span>
                   )}
                   <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${showAdminDropdown ? 'rotate-180 text-amber-400' : ''}`} />
                 </button>
@@ -482,7 +482,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {storageMetrics && (storageMetrics.usedBytes >= (storageMetrics.totalCapacityBytes || 10 * 1024 * 1024 * 1024) || storageMetrics.usedPercent >= 100) && (
             <div 
               id="navbar-storage-indicator"
-              className="h-9 flex items-center gap-1.5 px-2.5 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-800 font-bold text-[10px] animate-pulse"
+              className="h-9 flex items-center gap-1.5 px-2.5 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-800 font-bold text-[10px]"
               title="Capacidade limite atingida no Cloudflare R2"
             >
               <AlertOctagon className="w-3.5 h-3.5 text-rose-400 flex-shrink-0" />

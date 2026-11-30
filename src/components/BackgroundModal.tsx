@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Sparkles } from 'lucide-react';
+import { X, Palette } from 'lucide-react';
 import { UserProfile, SiteBackgroundConfig, AuthHeaderConfig } from '../types';
 import { AuthHeaderCustomizer } from './AuthHeaderCustomizer';
 
@@ -35,15 +35,15 @@ export const BackgroundModal: React.FC<BackgroundModalProps> = ({
         <div className="bg-white px-5 sm:px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center space-x-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-[#1B357B]/10 text-[#1B357B] border border-[#1B357B]/20 flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5 text-[#1B357B]" />
+              <Palette className="w-5 h-5 text-[#1B357B]" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
                 <h2 className="text-sm sm:text-base font-black text-gray-900 leading-tight truncate">
                   Personalização do Cabeçalho de Login
                 </h2>
-                <span className="hidden sm:inline-block bg-[#C59B4B]/20 text-[#967028] border border-[#C59B4B]/30 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0">
-                  MVRJ Admin
+                <span className="hidden sm:inline-block text-[11px] font-semibold text-[#967028] shrink-0">
+                  · MVRJ Admin
                 </span>
               </div>
               <p className="text-xs text-gray-500 truncate">

@@ -14,10 +14,8 @@ import {
   Trash2, 
   Edit2,
   Tag, 
-  Calendar, 
   User, 
-  Sparkles, 
-  HardDrive, 
+  HardDrive,  
   Grid, 
   List, 
   ShieldCheck, 
@@ -50,8 +48,7 @@ import {
   Info,
   MoreVertical,
   MoreHorizontal,
-  Plus,
-  CloudDownload
+  Plus
 } from 'lucide-react';
 import { Folder, DocumentFile, Sector, UserProfile, PermissionLevel, StorageMetrics } from '../types';
 import { formatBytes } from '../lib/optimization';
@@ -82,6 +79,7 @@ interface FileManagerProps {
   onOpenSpedImporter?: () => void;
   onOpenInvoiceEmission?: () => void;
   onOpenSefazModule?: () => void;
+  onOpenSalaryCalculator?: () => void;
   onOpenRecycleBin?: () => void;
   trashCount?: number;
   viewedFileIds?: Set<string>;
@@ -102,8 +100,6 @@ export const FileManager: React.FC<FileManagerProps> = ({
   onOpenFileViewer,
   onOpenUploadModal,
   onOpenSpedImporter,
-  onOpenInvoiceEmission,
-  onOpenSefazModule,
   onOpenRecycleBin,
   trashCount = 0,
   viewedFileIds,
@@ -704,30 +700,49 @@ export const FileManager: React.FC<FileManagerProps> = ({
           )}
         </div>
 
-        {/* Item 3: COMUNICADOS - Faixa fina de uma linha, com ponto azul, rótulo COMUNICADO, título cortado com reticências e link 'Ver mais' em dourado */}
+        {/* Item 3: COMUNICADOS */}
         <WidgetAvisos currentUser={currentUser} isAdmin={isFullAdmin} variant="slim-bar" />
 
-        {/* Item 4: PLANTÃO FISCAL - Seção própria com título pequeno e chips em rolagem horizontal (sem texto cortado, chip ativo dourado) */}
+        {/* Item 4: PLANTÃO FISCAL */}
         <FiscalNewsBanner variant="chips-section" />
       </div>
 
       {/* ========================================================= */}
-      {/* LAYOUT DESKTOP (Exibido somente em telas grandes: hidden lg:flex) */}
+      {/* LAYOUT DESKTOP                                            */}
       {/* ========================================================= */}
-      <div className="hidden lg:flex flex-col gap-4 w-full">
-        {/* Banner Superior Desktop Compacto (Deixa Pastas visíveis acima da dobra) */}
-        <div className="bg-gradient-to-r from-[#0B1736] via-[#122452] to-[#193273] rounded-2xl p-4 lg:p-5 shadow-md relative flex flex-col gap-3.5 text-white w-full border border-blue-900/40">
-          <div className="relative z-10 flex items-center justify-between gap-6 w-full">
-            <div className="space-y-1.5 flex-1 min-w-0 pr-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#DFB76C]">
-                Drive Corporativo · MVRJ Contábil
-              </p>
-              <h2 className="text-xl lg:text-2xl font-bold text-white tracking-tight leading-snug">
-                Gestão Eletrônica de Documentos
-              </h2>
-              <p className="text-blue-100/75 text-xs font-normal leading-relaxed max-w-2xl">
-                Armazenamento seguro e consulta de documentos fiscais, contábeis e departamentais com controle granular de acesso.
-              </p>
+      <div className="hidden lg:flex flex-col gap-3.5 w-full">
+        {/* Painel Executivo Unificado (Compacto para expor pastas acima da dobra) */}
+        <div className="bg-[#091124] rounded-xl p-4 lg:p-5 flex flex-col gap-3.5 text-white w-full border border-slate-800">
+          <div className="flex items-stretch justify-between gap-6 w-full">
+            <div className="flex flex-col justify-between gap-3 flex-1 min-w-0 pr-2">
+              <div className="space-y-1">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#DFB76C]">
+                  Drive Corporativo · MVRJ Contábil
+                </p>
+                <h2 className="text-xl lg:text-2xl font-bold text-white tracking-tight leading-snug">
+                  Gestão Eletrônica de Documentos
+                </h2>
+                <p className="text-slate-400 text-xs font-normal leading-relaxed max-w-xl">
+                  Armazenamento seguro e consulta de documentos fiscais, contábeis e departamentais com controle granular de acesso.
+                </p>
+              </div>
+
+              {/* Barra de Acesso Rápido */}
+              {onOpenCompanyModal && (
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <span className="text-[11px] font-semibold text-slate-500 mr-0.5 whitespace-nowrap">
+                    Acesso rápido:
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCompanyModal(searchQuery)}
+                    className="h-8 px-3 rounded-lg bg-[#0B1736] hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Building2 className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
+                    <span>Consultar CNPJ</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="w-[360px] xl:w-[400px] shrink-0">
@@ -735,23 +750,23 @@ export const FileManager: React.FC<FileManagerProps> = ({
             </div>
           </div>
 
-          <div className="relative z-10 pt-2.5 border-t border-white/10 w-full">
+          <div className="pt-2.5 border-t border-slate-800/80 w-full">
             <FiscalNewsBanner embedded={true} variant="ticker" />
           </div>
         </div>
 
-        {/* Toolbar Desktop com Ações */}
-        <div className="w-full p-4 rounded-2xl bg-[#091124] border border-slate-800 shadow-2xs flex items-center justify-between gap-3">
+        {/* Toolbar Desktop Limpa */}
+        <div className="w-full p-3 rounded-xl bg-[#091124] border border-slate-800 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 flex-1 min-w-0">
             <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="search-docs-input-desktop"
                 type="text"
-                placeholder="Buscar documento ou empresa..."
+                placeholder="Buscar documento, CNPJ ou empresa..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-11 rounded-xl border border-slate-800 bg-[#0B1736] pl-10 pr-9 text-xs sm:text-sm font-medium focus:border-[#DFB76C] focus:ring-1 focus:ring-[#DFB76C]/40 outline-none transition-all shadow-xs placeholder:text-slate-400 text-slate-100"
+                className="w-full h-10 rounded-lg border border-slate-800 bg-[#0B1736] pl-10 pr-9 text-xs sm:text-sm font-medium focus:border-[#DFB76C] focus:ring-1 focus:ring-[#DFB76C]/40 outline-none transition-colors placeholder:text-slate-500 text-slate-100"
               />
               {searchQuery && (
                 <button
@@ -760,7 +775,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
                     setSearchQuery('');
                     if (onClearExternalSearch) onClearExternalSearch();
                   }}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1.5 rounded-md cursor-pointer transition-colors"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded-md cursor-pointer transition-colors"
                   title="Limpar busca"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -773,7 +788,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
                 id="lookup-company-btn-desktop"
                 type="button"
                 onClick={() => onOpenCompanyModal(searchQuery)}
-                className="h-11 px-4 rounded-xl border border-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 bg-[#0B1736] hover:bg-slate-800 text-slate-200 transition-all shadow-xs shrink-0 cursor-pointer active:scale-98"
+                className="h-10 px-3.5 rounded-lg border border-slate-800 font-semibold text-xs inline-flex items-center justify-center gap-1.5 bg-[#0B1736] hover:bg-slate-800 text-slate-200 transition-colors shrink-0 cursor-pointer whitespace-nowrap"
                 title="Consultar Situação Cadastral de Empresa na Receita Federal"
               >
                 <Building2 className="w-4 h-4 text-[#DFB76C] shrink-0" />
@@ -787,7 +802,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
               <button
                 id="create-folder-btn-desktop"
                 onClick={() => setIsCreatingFolder(true)}
-                className="h-11 px-4 rounded-xl border border-slate-800 bg-[#0B1736] font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs text-slate-200 hover:bg-slate-800 transition-all cursor-pointer active:scale-98"
+                className="h-10 px-3.5 rounded-lg border border-slate-800 bg-[#0B1736] font-semibold text-xs inline-flex items-center justify-center gap-1.5 text-slate-200 hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <FolderPlus className="w-4 h-4 text-[#DFB76C] shrink-0" />
                 <span>Nova Pasta</span>
@@ -798,13 +813,13 @@ export const FileManager: React.FC<FileManagerProps> = ({
               <button
                 id="upload-doc-btn-desktop"
                 onClick={() => onOpenUploadModal(currentFolderId)}
-                className="h-11 px-5 rounded-xl bg-gradient-to-r from-[#DFB76C] to-[#C59B4B] text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md hover:brightness-105 transition-all cursor-pointer active:scale-98"
+                className="h-10 px-4 rounded-lg bg-[#DFB76C] hover:bg-[#e7c580] text-slate-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <UploadCloud className="w-4 h-4 shrink-0" />
                 <span>Upload de Documento</span>
               </button>
             ) : (
-              <div className="h-11 px-4 text-xs font-bold text-slate-500 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center gap-1.5" title="Apenas usuários com permissão podem fazer upload.">
+              <div className="h-10 px-3.5 text-xs font-semibold text-slate-500 bg-slate-900 border border-slate-800 rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0" title="Apenas usuários com permissão podem fazer upload.">
                 <Lock className="w-3.5 h-3.5 shrink-0" />
                 <span>Upload Bloqueado</span>
               </div>
@@ -873,38 +888,6 @@ export const FileManager: React.FC<FileManagerProps> = ({
               </button>
             </div>
           </form>
-        </div>
-      )}
-
-      {/* EC 141 / Fim da Escala 6x1 & Banco de Horas Banner Card */}
-      {onOpenEscalaModal && !searchQuery && !currentFolderId && (
-        <div className="bg-gradient-to-r from-[#0B1736] via-[#132450] to-[#1B357B] border border-[#DFB76C]/35 rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <div className="p-3 rounded-xl bg-[#DFB76C]/20 border border-[#DFB76C]/40 text-[#DFB76C] shrink-0">
-              <Calendar className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm sm:text-base font-extrabold text-white tracking-tight">
-                  Guia Técnico Oficial: Fim da Escala 6x1 &amp; Emenda Constitucional 141/2026
-                </h3>
-                <span className="px-2 py-0.5 rounded-full bg-[#DFB76C] text-slate-950 text-[10px] font-black uppercase tracking-wider">
-                  Novo Regulamento
-                </span>
-              </div>
-              <p className="text-xs text-slate-200 mt-1 leading-relaxed max-w-2xl">
-                Consulte as regras completas da transição para o modelo 5x2 (40h semanais), novo divisor salarial (200), DSR, regras do banco de horas e o plano de ação prático para o Departamento Pessoal e eSocial.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenEscalaModal}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-b from-[#ECD292] via-[#DFB76C] to-[#C99C42] hover:brightness-105 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer shrink-0"
-          >
-            <span>Ver Guia Completo &amp; Detalhes</span>
-            <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-          </button>
         </div>
       )}
 
@@ -1068,7 +1051,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
               <h3 className="text-base font-bold text-white tracking-tight">
                 Pastas
               </h3>
-              <span className="text-xs font-mono tabular-nums font-semibold text-slate-300">
+              <span className="text-xs tabular-nums font-semibold text-slate-300">
                 ({visibleFolders.length})
               </span>
             </div>
@@ -1097,20 +1080,18 @@ export const FileManager: React.FC<FileManagerProps> = ({
           </div>
           
           {viewMode === 'grid' ? (
-            /* Cards em 2 colunas no mobile (Item 5) */
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4 w-full">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 w-full">
               {visibleFolders.map(folder => {
                 const folderFilesCount = folderRecursiveCounts.get(normalizeId(folder.id)) ?? 0;
                 return (
                   <div
                     key={folder.id}
                     onClick={() => setCurrentFolderId(folder.id)}
-                    className="bg-[#091124] border border-slate-800 hover:border-[#DFB76C]/60 text-slate-100 rounded-2xl p-3.5 sm:p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer min-w-0 gap-2.5 relative min-h-[110px]"
+                    className="bg-[#091124] border border-slate-800 hover:border-[#DFB76C]/55 text-slate-100 rounded-xl p-3.5 transition-colors flex flex-col justify-between group cursor-pointer min-w-0 gap-2.5 relative min-h-[104px]"
                   >
                     <div className="flex items-start justify-between gap-1.5 w-full">
-                      {/* Ícone de pasta dourado (Item 5) */}
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#DFB76C]/15 text-[#DFB76C] border border-[#DFB76C]/25 group-hover:bg-[#DFB76C] group-hover:text-slate-950 transition-all flex items-center justify-center font-bold shrink-0 shadow-2xs">
-                        <FolderIcon className="w-5 h-5 text-[#DFB76C] group-hover:text-slate-950 transition-colors" />
+                      <div className="w-9 h-9 rounded-lg bg-[#DFB76C]/12 text-[#DFB76C] border border-[#DFB76C]/25 group-hover:bg-[#DFB76C] group-hover:text-slate-950 transition-colors flex items-center justify-center shrink-0">
+                        <FolderIcon className="w-4 h-4 text-[#DFB76C] group-hover:text-slate-950 transition-colors" />
                       </div>
 
                       {/* Menu de Opções da Pasta */}
@@ -1215,15 +1196,15 @@ export const FileManager: React.FC<FileManagerProps> = ({
                       </div>
                     </div>
 
-                    {/* Nome da pasta e Quantidade de arquivos (Item 5) */}
+                    {/* Nome da pasta e Quantidade de arquivos */}
                     <div className="min-w-0 w-full mt-auto">
                       <h4 
-                        className="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-[#DFB76C] transition-colors break-words line-clamp-2 leading-snug"
+                        className="text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-[#DFB76C] transition-colors break-words line-clamp-2 leading-snug"
                         title={folder.name}
                       >
                         {folder.name}
                       </h4>
-                      <span className="text-[11px] text-slate-400 font-medium block mt-0.5">
+                      <span className="text-[11px] tabular-nums text-slate-400 font-normal block mt-0.5">
                         {folderFilesCount === 1 ? '1 arquivo' : `${folderFilesCount} arquivos`}
                       </span>
                     </div>
@@ -1240,18 +1221,18 @@ export const FileManager: React.FC<FileManagerProps> = ({
                   <div
                     key={folder.id}
                     onClick={() => setCurrentFolderId(folder.id)}
-                    className="bg-[#091124] border border-slate-800 hover:border-[#DFB76C]/60 text-slate-100 rounded-2xl p-3 sm:p-4 shadow-xs hover:shadow-md transition-all flex items-center justify-between group cursor-pointer min-w-0 gap-3"
+                    className="bg-[#091124] border border-slate-800 hover:border-[#DFB76C]/55 text-slate-100 rounded-xl p-3 sm:p-3.5 transition-colors flex items-center justify-between group cursor-pointer min-w-0 gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#DFB76C]/15 text-[#DFB76C] border border-[#DFB76C]/25 group-hover:bg-[#DFB76C] group-hover:text-slate-950 transition-all flex items-center justify-center font-bold shrink-0 shadow-2xs">
-                        <FolderIcon className="w-5 h-5 text-[#DFB76C] group-hover:text-slate-950 transition-colors" />
+                      <div className="w-9 h-9 rounded-lg bg-[#DFB76C]/12 text-[#DFB76C] border border-[#DFB76C]/25 group-hover:bg-[#DFB76C] group-hover:text-slate-950 transition-colors flex items-center justify-center shrink-0">
+                        <FolderIcon className="w-4 h-4 text-[#DFB76C] group-hover:text-slate-950 transition-colors" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-[#DFB76C] transition-colors truncate">
+                        <h4 className="text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-[#DFB76C] transition-colors truncate">
                           {folder.name}
                         </h4>
-                        <span className="text-[11px] text-slate-400 font-medium">
-                          {folderFilesCount === 1 ? '1 arquivo' : `${folderFilesCount} arquivos`} • {folder.sector}
+                        <span className="text-[11px] tabular-nums text-slate-400">
+                          {folderFilesCount === 1 ? '1 arquivo' : `${folderFilesCount} arquivos`} · {folder.sector}
                         </span>
                       </div>
                     </div>
@@ -1372,8 +1353,8 @@ export const FileManager: React.FC<FileManagerProps> = ({
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">
                 {searchQuery ? `Documentos Encontrados` : `Arquivos na Pasta`}
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-mono font-bold">
-                {sortedFiles.length}
+              <span className="text-xs tabular-nums font-semibold text-slate-400">
+                ({sortedFiles.length})
               </span>
             </div>
             
@@ -1393,9 +1374,9 @@ export const FileManager: React.FC<FileManagerProps> = ({
 
           <div className="max-h-[680px] overflow-y-auto pr-1 space-y-3 scrollbar-thin scrollbar-thumb-slate-700">
             {sortedFiles.length === 0 ? (
-              <div className="bg-[#091124] rounded-2xl border border-dashed border-slate-800 py-8 px-6 text-center flex flex-col items-center justify-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center">
-                  <FileText className="w-6 h-6 text-[#DFB76C]" />
+              <div className="bg-[#091124] rounded-xl border border-dashed border-slate-800 py-8 px-6 text-center flex flex-col items-center justify-center gap-3">
+                <div className="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-[#DFB76C]" />
                 </div>
                 <div className="max-w-sm">
                   <h4 className="text-sm font-bold text-slate-100">Nenhum documento encontrado</h4>
@@ -1408,7 +1389,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
                 {canUpload ? (
                   <button
                     onClick={() => onOpenUploadModal(currentFolderId)}
-                    className="mt-1 bg-gradient-to-r from-[#DFB76C] via-[#E8C785] to-[#D4A755] text-slate-950 font-bold shadow-xs rounded-xl px-5 py-2.5 inline-flex items-center gap-2 text-xs transition-all cursor-pointer active:scale-98"
+                    className="mt-1 bg-[#DFB76C] hover:bg-[#e7c580] text-slate-950 font-bold rounded-lg px-4 py-2 inline-flex items-center gap-2 text-xs transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <UploadCloud className="w-4 h-4 shrink-0" />
                     <span>Upload de Documento</span>
@@ -1417,7 +1398,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
               </div>
             ) : viewMode === 'grid' ? (
               /* GRID VIEW */
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 w-full">
             {sortedFiles.map(file => {
               const lowerName = file.name.toLowerCase();
               const isPfx = file.mime_type.includes('pkcs12') || /\.(pfx|p12|cer|crt|key)$/i.test(lowerName);
@@ -1430,7 +1411,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
               return (
                 <div
                   key={file.id}
-                  className="bg-[#091124] rounded-2xl border border-slate-800 hover:border-[#DFB76C]/50 hover:shadow-md transition-all duration-200 p-4 flex flex-col justify-between group relative min-w-0"
+                  className="bg-[#091124] rounded-xl border border-slate-800 hover:border-[#DFB76C]/50 transition-colors p-3.5 flex flex-col justify-between group relative min-w-0"
                 >
                   <div>
                     {/* Top Bar: File Icon + Single Quiet Status Label (Zero-Pill Discipline) */}
@@ -1486,10 +1467,10 @@ export const FileManager: React.FC<FileManagerProps> = ({
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5 min-w-0 truncate mt-1.5">
                         <span className="truncate">{file.sector}</span>
                         {file.pages_count && file.pages_count > 1 && (
-                          <span className="font-mono tabular-nums text-slate-400 dark:text-slate-500 shrink-0">· {file.pages_count}p</span>
+                          <span className="tabular-nums text-slate-400 dark:text-slate-500 shrink-0">· {file.pages_count}p</span>
                         )}
                         {file.tags && file.tags.find(t => t.startsWith('Ref: ')) && (
-                          <span className="text-slate-400 dark:text-slate-500 font-mono truncate shrink-0">
+                          <span className="text-slate-400 dark:text-slate-500 tabular-nums truncate shrink-0">
                             · {file.tags.find(t => t.startsWith('Ref: '))}
                           </span>
                         )}
@@ -1499,7 +1480,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
 
                   {/* Footer Actions & Tabular File Info */}
                   <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-                    <div className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 truncate">
+                    <div className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400 truncate">
                       <span>{new Date(file.created_at).toLocaleDateString('pt-BR')}</span>
                       {file.compression_ratio > 0 && (
                         <span className="text-emerald-600 dark:text-emerald-400 font-semibold ml-1.5">-{file.compression_ratio}%</span>
@@ -1652,7 +1633,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
           </div>
         ) : (
           /* LIST VIEW */
-          <div className="bg-[#091124] rounded-2xl border border-slate-800 overflow-x-auto scrollbar-thin scrollbar-thumb-slate-700">
+          <div className="bg-[#091124] rounded-xl border border-slate-800 overflow-x-auto scrollbar-thin scrollbar-thumb-slate-700">
             <table className="w-full text-left text-xs border-collapse min-w-[520px] sm:min-w-full">
               <thead>
                 <tr className="bg-[#070e1e] border-b border-slate-800 text-slate-400 font-semibold text-[11px] uppercase tracking-wider">
@@ -1679,13 +1660,13 @@ export const FileManager: React.FC<FileManagerProps> = ({
                     <tr key={file.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                       <td className="p-3 sm:p-3.5 font-bold text-slate-900 dark:text-slate-100 min-w-0">
                         <div className="flex items-center space-x-2.5 min-w-0">
-                          <div className={`p-1.5 rounded-lg text-white shrink-0 shadow-2xs ${
-                            isPfx ? 'bg-purple-600' :
-                            isPdf ? 'bg-rose-600' :
-                            isImage ? 'bg-blue-600' :
-                            isSpreadsheet ? 'bg-emerald-600' :
-                            isXml ? 'bg-amber-600' :
-                            isZip ? 'bg-teal-600' : 'bg-[#1B357B]'
+                          <div className={`p-1.5 rounded-lg bg-[#0B1736] border border-slate-700/80 shrink-0 ${
+                            isPfx ? 'text-purple-400' :
+                            isPdf ? 'text-rose-400' :
+                            isImage ? 'text-blue-400' :
+                            isSpreadsheet ? 'text-emerald-400' :
+                            isXml ? 'text-amber-400' :
+                            isZip ? 'text-teal-400' : 'text-slate-300'
                           }`}>
                             {isPfx ? <KeyRound className="w-3.5 h-3.5" /> :
                              isPdf ? <FileText className="w-3.5 h-3.5" /> :
@@ -1703,21 +1684,21 @@ export const FileManager: React.FC<FileManagerProps> = ({
                             {file.name}
                           </span>
                           {isPfx && (
-                            <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 shrink-0">
-                              PFX
+                            <span className="text-[10px] font-semibold text-purple-300 shrink-0">
+                              · PFX
                             </span>
                           )}
                           {isXml && (
-                            <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shrink-0">
-                              XML
+                            <span className="text-[10px] font-semibold text-amber-300 shrink-0">
+                              · XML
                             </span>
                           )}
                         </div>
                       </td>
                       <td className="p-3 sm:p-3.5 text-slate-600 dark:text-slate-300 font-medium hidden sm:table-cell">{file.sector}</td>
 
-                      <td className="p-3 sm:p-3.5 font-mono text-slate-400 line-through hidden lg:table-cell">{formatBytes(file.original_size)}</td>
-                      <td className="p-3 sm:p-3.5 font-mono font-semibold text-slate-900 dark:text-slate-100">{formatBytes(file.optimized_size)}</td>
+                      <td className="p-3 sm:p-3.5 tabular-nums text-slate-400 line-through hidden lg:table-cell">{formatBytes(file.original_size)}</td>
+                      <td className="p-3 sm:p-3.5 tabular-nums font-semibold text-slate-900 dark:text-slate-100">{formatBytes(file.optimized_size)}</td>
                       <td className="p-3 sm:p-3.5 font-bold text-emerald-600 dark:text-emerald-400 hidden md:table-cell">
                         {file.compression_ratio > 0 ? `-${file.compression_ratio}%` : '100% Íntegro'}
                       </td>
@@ -2334,23 +2315,6 @@ export const FileManager: React.FC<FileManagerProps> = ({
                   <span className="whitespace-nowrap">Nova Pasta</span>
                 </button>
               )}
-
-              {/* Opção Web Services SEFAZ */}
-              {canUpload && onOpenSefazModule && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsFabOpen(false);
-                    onOpenSefazModule();
-                  }}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#091124] border border-emerald-500/60 text-emerald-300 font-bold text-xs shadow-2xl flex items-center gap-2.5 hover:bg-emerald-950/40 active:scale-95 transition-all cursor-pointer"
-                >
-                  <div className="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center font-bold">
-                    <CloudDownload className="w-3.5 h-3.5 stroke-[2.5]" />
-                  </div>
-                  <span className="whitespace-nowrap">Web Services SEFAZ</span>
-                </button>
-              )}
             </div>
           )}
 
@@ -2359,7 +2323,7 @@ export const FileManager: React.FC<FileManagerProps> = ({
             type="button"
             id="mobile-fab-action-btn"
             onClick={() => setIsFabOpen(!isFabOpen)}
-            className="w-13 h-13 min-w-[52px] min-h-[52px] rounded-full bg-gradient-to-r from-[#DFB76C] to-[#C59B4B] text-slate-950 shadow-2xl flex items-center justify-center font-black cursor-pointer active:scale-95 transition-all border-2 border-amber-300"
+            className="w-13 h-13 min-w-[52px] min-h-[52px] rounded-full bg-[#DFB76C] hover:bg-[#d3a756] text-slate-950 shadow-xl flex items-center justify-center font-bold cursor-pointer active:scale-95 transition-all border border-[#DFB76C]/40"
             title="Ações (Nova Pasta, Upload)"
             aria-label="Ações rápidas"
           >
